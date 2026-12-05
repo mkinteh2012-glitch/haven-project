@@ -1,0 +1,431 @@
+[gd_scene load_steps=12 format=4 uid="uid://dt1cuftndytj3"]
+
+[ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://player.tscn" id="1_lhhoo"]
+[ext_resource type="Script" uid="uid://clcv07gdpgsxo" path="res://Code/camera_2d.gd" id="2_ufpxx"]
+[ext_resource type="Texture2D" uid="uid://c5ei38w7n4a0w" path="res://Art/pixil-frame-0-6.png" id="3_67ewg"]
+[ext_resource type="Texture2D" uid="uid://damhfmii3gapr" path="res://Art/pixil-frame-0-14.png" id="4_knvoa"]
+[ext_resource type="PackedScene" uid="uid://c54q6fv0b3dt3" path="res://spikes.tscn" id="5_er5cn"]
+[ext_resource type="FontFile" uid="uid://cqqankfdnlg0n" path="res://Art/PixelifySans-VariableFont_wght.ttf" id="6_rjmri"]
+[ext_resource type="PackedScene" uid="uid://b0aly4ak01qy3" path="res://flag.tscn" id="7_cvbi2"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mvtj7"]
+texture = ExtResource("3_67ewg")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:0/0/custom_data_0 = &"breakable"
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0/custom_data_0 = &"slow"
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0/custom_data_0 = &"bmagnet"
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0/custom_data_0 = &"Portal"
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0/custom_data_0 = &"rmagnet"
+2:2/0 = 0
+3:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_xlsm3"]
+physics_layer_0/collision_layer = 1
+custom_data_layer_0/name = "Block_type"
+custom_data_layer_0/type = 21
+sources/0 = SubResource("TileSetAtlasSource_mvtj7")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xlsm3"]
+texture = ExtResource("4_knvoa")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_4nl3v"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_xlsm3")
+
+[node name="Node2D" type="Node2D"]
+metadata/_edit_horizontal_guides_ = [-855.0]
+
+[node name="player" parent="." instance=ExtResource("1_lhhoo")]
+position = Vector2(-138, 67)
+
+[node name="Camera2D" type="Camera2D" parent="player" groups=["Camera"]]
+position = Vector2(138, -67)
+zoom = Vector2(2, 2)
+script = ExtResource("2_ufpxx")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAbAPr/AAAAAAAAAAAkAPr/AAABAAAAAAAbAPv/AAAAAAAAAAAkAPv/AAABAAAAAAAbAPz/AAAAAAAAAAAlAPz/AAABAAAAAAAbAP3/AAAAAAAAAAAlAP3/AAABAAEAAGAmAP3/AAABAAEAAGAbAP7/AAAAAAAAAAAbAP//AAAAAAAAAAAbAAAAAAAAAAAAAAAbAAEAAAAAAAAAAAAbAAIAAAAAAAAAAAAlAAIAAAABAAEAAGAmAAIAAAABAAEAAGAhABQAAAABAAEAAAAcABkAAAABAAEAAAArAB4AAAABAAEAAAD+/yQAAAABAAAAAAAKACQAAAAAAAAAAAAKACUAAAAAAAAAAAAKACYAAAAAAAAAAAAKACcAAAAAAAAAAABEACoAAAAAAAAAAABFACoAAAAAAAAAAABGACoAAAABAAAAAABHACoAAAAAAAAAAABIACoAAAAAAAAAAABJACoAAAABAAAAAABKACoAAAAAAAAAAABLACoAAAAAAAAAAAAIADIAAAACAAAAAFAmADIAAAACAAAAADD+/zYAAAABAAAAAAA5ADYAAAABAAAAAAA6ADYAAAABAAAAAAAfADoAAAABAAEAAFAtADoAAAABAAEAAABEADoAAAABAAEAAABGADoAAAAAAAAAAABHADoAAAAAAAAAAABJADoAAAABAAEAAAAoAEIAAAAAAAAAAAApAEIAAAAAAAAAAAAqAEIAAAAAAAAAAABKAEwAAAAAAAAAAABJAE0AAAAAAAAAAAAoAE4AAAABAAEAAABDAE4AAAABAAAAAABIAE4AAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_xlsm3")
+
+[node name="TileMapLayer2" type="TileMapLayer" parent="."]
+rotation = 1.5707964
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AABTAK3/AAABAAAAAABUAK3/AAABAAAAAABVAK3/AAABAAAAAABWAK3/AAABAAAAAABSAK7/AAABAAAAAABTAK7/AAABAAAAAABWAK7/AAABAAAAAABRAK//AAABAAAAAABWAK//AAABAAAAAABQALD/AAABAAAAAABWALD/AAABAAAAAABPALH/AAABAAAAAABVALH/AAABAAAAAABOALL/AAABAAAAAABUALL/AAABAAAAAAAcALP/AAABAAAAAAAdALP/AAABAAAAAAAeALP/AAABAAAAAAAfALP/AAABAAAAAAAgALP/AAABAAAAAAAhALP/AAABAAAAAAAiALP/AAABAAAAAAAjALP/AAABAAAAAAAkALP/AAABAAAAAAAlALP/AAABAAAAAAAmALP/AAABAAAAAAAnALP/AAABAAAAAAAoALP/AAABAAAAAAApALP/AAABAAAAAAAqALP/AAABAAAAAAArALP/AAABAAAAAAAsALP/AAABAAAAAAAtALP/AAABAAAAAAAuALP/AAABAAAAAAAvALP/AAABAAAAAAAwALP/AAABAAAAAAAxALP/AAABAAAAAAAyALP/AAABAAAAAAAzALP/AAABAAAAAAA0ALP/AAABAAAAAAA1ALP/AAABAAAAAAA2ALP/AAABAAAAAAA3ALP/AAABAAAAAAA4ALP/AAABAAAAAAA5ALP/AAABAAAAAAA6ALP/AAABAAAAAABNALP/AAABAAAAAABTALP/AAABAAAAAAAbALT/AAABAAAAAAA6ALT/AAABAAAAAABMALT/AAABAAAAAABSALT/AAABAAAAAAAaALX/AAABAAAAAAA6ALX/AAABAAAAAAA7ALX/AAABAAAAAAA8ALX/AAABAAAAAAA9ALX/AAABAAAAAAA+ALX/AAABAAAAAABLALX/AAABAAAAAABRALX/AAABAAAAAAAaALb/AAABAAAAAAA+ALb/AAABAAAAAABLALb/AAABAAAAAABQALb/AAABAAAAAAAaALf/AAABAAAAAAA+ALf/AAABAAAAAABLALf/AAABAAAAAABPALf/AAABAAAAAAAaALj/AAABAAAAAAA+ALj/AAABAAAAAABLALj/AAABAAAAAABOALj/AAABAAAAAAAaALn/AAABAAAAAAA+ALn/AAABAAAAAABLALn/AAABAAAAAABOALn/AAABAAAAAAAaALr/AAABAAAAAAA+ALr/AAABAAAAAABKALr/AAABAAAAAABLALr/AAABAAAAAABOALr/AAABAAAAAAAaALv/AAABAAAAAAA+ALv/AAABAAAAAABKALv/AAABAAAAAABOALv/AAABAAAAAAAaALz/AAABAAAAAAAiALz/AAABAAAAAAAjALz/AAABAAAAAAAkALz/AAABAAAAAAAlALz/AAABAAAAAAAmALz/AAABAAAAAAAnALz/AAABAAAAAAAoALz/AAABAAAAAAApALz/AAABAAAAAAAqALz/AAABAAAAAAArALz/AAABAAAAAAAsALz/AAABAAAAAAAtALz/AAABAAAAAAAuALz/AAABAAAAAAAvALz/AAABAAAAAAAwALz/AAABAAAAAAAxALz/AAABAAAAAAAyALz/AAABAAAAAAAzALz/AAABAAAAAAA0ALz/AAABAAAAAAA1ALz/AAABAAAAAAA6ALz/AAABAAAAAAA7ALz/AAABAAAAAAA8ALz/AAABAAAAAAA9ALz/AAABAAAAAAA+ALz/AAABAAAAAABKALz/AAABAAAAAABPALz/AAABAAAAAAAaAL3/AAABAAAAAAAiAL3/AAABAAAAAAA1AL3/AAABAAAAAAA6AL3/AAABAAAAAABKAL3/AAABAAAAAABPAL3/AAABAAAAAAAaAL7/AAABAAAAAAAiAL7/AAABAAAAAAA1AL7/AAABAAAAAAA6AL7/AAABAAAAAABKAL7/AAABAAAAAABPAL7/AAABAAAAAAAaAL//AAABAAAAAAAiAL//AAABAAAAAAA1AL//AAABAAAAAAA6AL//AAABAAAAAABKAL//AAABAAAAAABPAL//AAABAAAAAAAaAMD/AAABAAAAAAAiAMD/AAABAAAAAAA1AMD/AAABAAAAAAA6AMD/AAABAAAAAABKAMD/AAABAAAAAABPAMD/AAABAAAAAAAaAMH/AAABAAAAAAAiAMH/AAABAAAAAAA1AMH/AAABAAAAAAA6AMH/AAABAAAAAABKAMH/AAABAAAAAABPAMH/AAABAAAAAAAaAML/AAABAAAAAAAhAML/AAABAAAAAAA1AML/AAABAAAAAAA6AML/AAABAAAAAABKAML/AAABAAAAAABPAML/AAABAAAAAAAaAMP/AAABAAAAAAAhAMP/AAABAAAAAAA1AMP/AAABAAAAAAA6AMP/AAABAAAAAABKAMP/AAABAAAAAABPAMP/AAABAAAAAAAaAMT/AAABAAAAAAAhAMT/AAABAAAAAAA1AMT/AAABAAAAAAA6AMT/AAABAAAAAABKAMT/AAABAAAAAABPAMT/AAABAAAAAAAaAMX/AAABAAAAAAAhAMX/AAABAAAAAAA1AMX/AAABAAAAAAA6AMX/AAABAAAAAABKAMX/AAABAAAAAABPAMX/AAABAAAAAAAaAMb/AAABAAAAAAAhAMb/AAABAAAAAAA1AMb/AAABAAAAAAA6AMb/AAABAAAAAABKAMb/AAABAAAAAABPAMb/AAABAAAAAAAaAMf/AAABAAAAAAAhAMf/AAABAAAAAAA1AMf/AAABAAAAAAA6AMf/AAABAAAAAABKAMf/AAABAAAAAABPAMf/AAABAAAAAAAaAMj/AAABAAAAAAAhAMj/AAABAAAAAAA1AMj/AAABAAAAAAA6AMj/AAABAAAAAABKAMj/AAABAAAAAABPAMj/AAABAAAAAAAbAMn/AAABAAAAAAAhAMn/AAABAAAAAAA1AMn/AAABAAAAAAA6AMn/AAABAAAAAABKAMn/AAABAAAAAABPAMn/AAABAAAAAAAcAMr/AAABAAAAAAAhAMr/AAABAAAAAAA1AMr/AAABAAAAAAA6AMr/AAABAAAAAABKAMr/AAABAAAAAABPAMr/AAABAAAAAAAcAMv/AAABAAAAAAAgAMv/AAABAAAAAAA1AMv/AAABAAAAAAA6AMv/AAABAAAAAABKAMv/AAABAAAAAABPAMv/AAABAAAAAAAcAMz/AAABAAAAAAAgAMz/AAABAAAAAAA1AMz/AAABAAAAAAA6AMz/AAABAAAAAABKAMz/AAABAAAAAABPAMz/AAABAAAAAAAcAM3/AAABAAAAAAAgAM3/AAABAAAAAAA1AM3/AAABAAAAAAA6AM3/AAABAAAAAABKAM3/AAABAAAAAABPAM3/AAABAAAAAAAcAM7/AAABAAAAAAAgAM7/AAABAAAAAAA1AM7/AAABAAAAAAA6AM7/AAABAAAAAABKAM7/AAABAAAAAABPAM7/AAABAAAAAAAcAM//AAABAAAAAAAgAM//AAABAAAAAAA1AM//AAABAAAAAAA6AM//AAABAAAAAABKAM//AAABAAAAAABPAM//AAABAAAAAAAbAND/AAABAAAAAAAgAND/AAABAAAAAAA1AND/AAABAAAAAAA6AND/AAABAAAAAABKAND/AAABAAAAAABPAND/AAABAAAAAAAaANH/AAABAAAAAAAgANH/AAABAAAAAAA1ANH/AAABAAAAAAA6ANH/AAABAAAAAAA7ANH/AAABAAAAAAA8ANH/AAABAAAAAAA9ANH/AAABAAAAAABKANH/AAABAAAAAABPANH/AAABAAAAAAAZANL/AAABAAAAAAAgANL/AAABAAAAAAA1ANL/AAABAAAAAAA9ANL/AAABAAAAAABKANL/AAABAAAAAABPANL/AAABAAAAAAAYANP/AAABAAAAAAAfANP/AAABAAAAAAA1ANP/AAABAAAAAAA9ANP/AAABAAAAAABKANP/AAABAAAAAABPANP/AAABAAAAAAAXANT/AAABAAAAAAA1ANT/AAABAAAAAAA9ANT/AAABAAAAAAA+ANT/AAABAAAAAAA/ANT/AAABAAAAAABAANT/AAABAAAAAABBANT/AAABAAAAAABCANT/AAABAAAAAABDANT/AAABAAAAAABEANT/AAABAAAAAABFANT/AAABAAAAAABGANT/AAABAAAAAABHANT/AAABAAAAAABIANT/AAABAAAAAABJANT/AAABAAAAAABKANT/AAABAAAAAABPANT/AAABAAAAAAAWANX/AAABAAAAAAAdANX/AAABAAAAAAA1ANX/AAABAAAAAABPANX/AAABAAAAAAAVANb/AAABAAAAAAAcANb/AAABAAAAAAAyANb/AAABAAAAAAAzANb/AAABAAAAAAA0ANb/AAABAAAAAAA1ANb/AAABAAAAAABPANb/AAABAAAAAAAUANf/AAABAAAAAAAbANf/AAABAAAAAAAyANf/AAABAAAAAABPANf/AAABAAAAAAD8/9j/AAABAAAAAAD9/9j/AAABAAAAAAD+/9j/AAABAAAAAAD//9j/AAABAAAAAAAAANj/AAABAAAAAAABANj/AAABAAAAAAACANj/AAABAAAAAAADANj/AAABAAAAAAAEANj/AAABAAAAAAAFANj/AAABAAAAAAAGANj/AAABAAAAAAAHANj/AAABAAAAAAAIANj/AAABAAAAAAAJANj/AAABAAAAAAAKANj/AAABAAAAAAALANj/AAABAAAAAAAMANj/AAABAAAAAAANANj/AAABAAAAAAAOANj/AAABAAAAAAAPANj/AAABAAAAAAAQANj/AAABAAAAAAARANj/AAABAAAAAAASANj/AAABAAAAAAATANj/AAABAAAAAAAaANj/AAABAAAAAAAxANj/AAABAAAAAAAyANj/AAABAAAAAAA9ANj/AAABAAAAAAA+ANj/AAABAAAAAAA/ANj/AAABAAAAAABAANj/AAABAAAAAABBANj/AAABAAAAAABCANj/AAABAAAAAABDANj/AAABAAAAAABEANj/AAABAAAAAABFANj/AAABAAAAAABGANj/AAABAAAAAABHANj/AAABAAAAAABIANj/AAABAAAAAABJANj/AAABAAAAAABKANj/AAABAAAAAABLANj/AAABAAAAAABMANj/AAABAAAAAABNANj/AAABAAAAAABOANj/AAABAAAAAABPANj/AAABAAAAAAD7/9n/AAABAAAAAAD8/9n/AAABAAAAAAAZANn/AAABAAAAAAAxANn/AAABAAAAAAA9ANn/AAABAAAAAAD6/9r/AAABAAAAAAD7/9r/AAABAAAAAAAYANr/AAABAAAAAAAxANr/AAABAAAAAAA9ANr/AAABAAAAAAD5/9v/AAABAAAAAAAXANv/AAABAAAAAAAxANv/AAABAAAAAAA9ANv/AAABAAAAAAD5/9z/AAABAAAAAAAWANz/AAABAAAAAAAxANz/AAABAAAAAAA9ANz/AAABAAAAAAD5/93/AAABAAAAAAAVAN3/AAABAAAAAAAxAN3/AAABAAAAAAA9AN3/AAABAAAAAAD5/97/AAABAAAAAAAxAN7/AAABAAAAAAA9AN7/AAABAAAAAAD5/9//AAABAAAAAAAVAN//AAABAAAAAAAxAN//AAABAAAAAAA9AN//AAABAAAAAAD5/+D/AAABAAAAAAAWAOD/AAABAAAAAAAwAOD/AAABAAAAAAAxAOD/AAABAAAAAAA2AOD/AAABAAAAAAA3AOD/AAABAAAAAAA4AOD/AAABAAAAAAA5AOD/AAABAAAAAAA7AOD/AAABAAAAAAA8AOD/AAABAAAAAAA9AOD/AAABAAAAAAD5/+H/AAABAAAAAAAXAOH/AAABAAAAAAAwAOH/AAABAAAAAAAxAOH/AAABAAAAAAA2AOH/AAABAAAAAAD5/+L/AAABAAAAAAAYAOL/AAABAAAAAAAwAOL/AAABAAAAAAAxAOL/AAABAAAAAAA2AOL/AAABAAAAAAD5/+P/AAABAAAAAAAwAOP/AAABAAAAAAAxAOP/AAABAAAAAAA2AOP/AAABAAAAAAD5/+T/AAABAAAAAAADAOT/AAABAAAAAAAEAOT/AAABAAAAAAAFAOT/AAABAAAAAAAGAOT/AAABAAAAAAAHAOT/AAABAAAAAAAIAOT/AAABAAAAAAAJAOT/AAABAAAAAAAKAOT/AAABAAAAAAALAOT/AAABAAAAAAAMAOT/AAABAAAAAAANAOT/AAABAAAAAAAOAOT/AAABAAAAAAAPAOT/AAABAAAAAAAQAOT/AAABAAAAAAARAOT/AAABAAAAAAASAOT/AAABAAAAAAATAOT/AAABAAAAAAAaAOT/AAABAAAAAAAwAOT/AAABAAAAAAA2AOT/AAABAAAAAAD5/+X/AAABAAAAAAADAOX/AAABAAAAAAAUAOX/AAABAAAAAAAbAOX/AAABAAAAAAAwAOX/AAABAAAAAAA2AOX/AAABAAAAAAD5/+b/AAABAAAAAAADAOb/AAABAAAAAAAVAOb/AAABAAAAAAAcAOb/AAABAAAAAAAwAOb/AAABAAAAAAA2AOb/AAABAAAAAAD5/+f/AAABAAAAAAADAOf/AAABAAAAAAAWAOf/AAABAAAAAAAdAOf/AAABAAAAAAAwAOf/AAABAAAAAAA2AOf/AAABAAAAAAD5/+j/AAABAAAAAAADAOj/AAABAAAAAAAXAOj/AAABAAAAAAAeAOj/AAABAAAAAAAwAOj/AAABAAAAAAA2AOj/AAABAAAAAAD5/+n/AAABAAAAAAADAOn/AAABAAAAAAAYAOn/AAABAAAAAAAfAOn/AAABAAAAAAAwAOn/AAABAAAAAAA2AOn/AAABAAAAAAD5/+r/AAABAAAAAAADAOr/AAABAAAAAAAZAOr/AAABAAAAAAAgAOr/AAABAAAAAAAwAOr/AAABAAAAAAA2AOr/AAABAAAAAAD5/+v/AAABAAAAAAADAOv/AAABAAAAAAAaAOv/AAABAAAAAAAhAOv/AAABAAAAAAAwAOv/AAABAAAAAAA2AOv/AAABAAAAAAD5/+z/AAABAAAAAAADAOz/AAABAAAAAAAbAOz/AAABAAAAAAAiAOz/AAABAAAAAAAwAOz/AAABAAAAAAA2AOz/AAABAAAAAAD5/+3/AAABAAAAAAADAO3/AAABAAAAAAAcAO3/AAABAAAAAAAjAO3/AAABAAAAAAAwAO3/AAABAAAAAAA2AO3/AAABAAAAAAD5/+7/AAABAAAAAAADAO7/AAABAAAAAAAdAO7/AAABAAAAAAAkAO7/AAABAAAAAAAwAO7/AAABAAAAAAA2AO7/AAABAAAAAAD5/+//AAABAAAAAAADAO//AAABAAAAAAAeAO//AAABAAAAAAAlAO//AAABAAAAAAAwAO//AAABAAAAAAA2AO//AAABAAAAAAD5//D/AAABAAAAAAADAPD/AAABAAAAAAAfAPD/AAABAAAAAAAmAPD/AAABAAAAAAAwAPD/AAABAAAAAAA2APD/AAABAAAAAAD5//H/AAABAAAAAAADAPH/AAABAAAAAAAgAPH/AAABAAAAAAAnAPH/AAABAAAAAAAwAPH/AAABAAAAAAA2APH/AAABAAAAAAD5//L/AAABAAAAAAADAPL/AAABAAAAAAAhAPL/AAABAAAAAAAoAPL/AAABAAAAAAAxAPL/AAABAAAAAAA2APL/AAABAAAAAAD5//P/AAABAAAAAAADAPP/AAABAAAAAAAiAPP/AAABAAAAAAAoAPP/AAABAAAAAAAxAPP/AAABAAAAAAA2APP/AAABAAAAAAD5//T/AAABAAAAAAADAPT/AAABAAAAAAAjAPT/AAABAAAAAAAoAPT/AAABAAAAAAAxAPT/AAABAAAAAAA2APT/AAABAAAAAAD5//X/AAABAAAAAAADAPX/AAABAAAAAAAjAPX/AAABAAAAAAAoAPX/AAABAAAAAAAxAPX/AAABAAAAAAA2APX/AAABAAAAAAD5//b/AAABAAAAAAADAPb/AAABAAAAAAAjAPb/AAABAAAAAAAoAPb/AAABAAAAAAAxAPb/AAABAAAAAAA2APb/AAABAAAAAAA3APb/AAABAAAAAAD5//f/AAABAAAAAAADAPf/AAABAAAAAAAjAPf/AAABAAAAAAAoAPf/AAABAAAAAAAxAPf/AAABAAAAAAA3APf/AAABAAAAAAD5//j/AAABAAAAAAADAPj/AAABAAAAAAAjAPj/AAABAAAAAAAoAPj/AAABAAAAAAAxAPj/AAABAAAAAAAyAPj/AAABAAAAAAA3APj/AAABAAAAAAD5//n/AAABAAAAAAADAPn/AAABAAAAAAAjAPn/AAABAAAAAAAoAPn/AAABAAAAAAAyAPn/AAABAAAAAAA3APn/AAABAAAAAAD5//r/AAABAAAAAAADAPr/AAABAAAAAAAjAPr/AAABAAAAAAAoAPr/AAABAAAAAAAyAPr/AAABAAAAAAA3APr/AAABAAAAAAD5//v/AAABAAAAAAADAPv/AAABAAAAAAAjAPv/AAABAAAAAAAoAPv/AAABAAAAAAAyAPv/AAABAAAAAAA3APv/AAABAAAAAAD5//z/AAABAAAAAAADAPz/AAABAAAAAAAjAPz/AAABAAAAAAAoAPz/AAABAAAAAAAyAPz/AAABAAAAAAA3APz/AAABAAAAAAD5//3/AAABAAAAAAADAP3/AAABAAAAAAAjAP3/AAABAAAAAAAoAP3/AAABAAAAAAAyAP3/AAABAAAAAAA3AP3/AAABAAAAAAD5//7/AAABAAAAAAADAP7/AAABAAAAAAAjAP7/AAABAAAAAAAoAP7/AAABAAAAAAApAP7/AAABAAAAAAAqAP7/AAABAAAAAAArAP7/AAABAAAAAAAsAP7/AAABAAAAAAAtAP7/AAABAAAAAAAuAP7/AAABAAAAAAAvAP7/AAABAAAAAAAwAP7/AAABAAAAAAAxAP7/AAABAAAAAAAyAP7/AAABAAAAAAA3AP7/AAABAAAAAAD5////AAABAAAAAAD6////AAABAAAAAAADAP//AAABAAAAAAAjAP//AAABAAAAAAA3AP//AAABAAAAAAD6/wAAAAABAAAAAAD7/wAAAAABAAAAAAADAAAAAAABAAAAAAAjAAAAAAABAAAAAAA3AAAAAAABAAAAAAD7/wEAAAABAAAAAAADAAEAAAABAAAAAAAjAAEAAAABAAAAAAA3AAEAAAABAAAAAAD8/wIAAAABAAAAAAADAAIAAAABAAAAAAAkAAIAAAABAAAAAAAlAAIAAAABAAAAAAAmAAIAAAABAAAAAAAnAAIAAAABAAAAAAAoAAIAAAABAAAAAAApAAIAAAABAAAAAAAqAAIAAAABAAAAAAArAAIAAAABAAAAAAAsAAIAAAABAAAAAAAtAAIAAAABAAAAAAAuAAIAAAABAAAAAAAvAAIAAAABAAAAAAAwAAIAAAABAAAAAAAxAAIAAAABAAAAAAAyAAIAAAABAAAAAAAzAAIAAAABAAAAAAA0AAIAAAABAAAAAAA1AAIAAAABAAAAAAA2AAIAAAABAAAAAAA3AAIAAAABAAAAAAD9/wMAAAABAAAAAAADAAMAAAABAAAAAAD9/wQAAAABAAAAAAADAAQAAAABAAAAAAD9/wUAAAABAAAAAAADAAUAAAABAAAAAAD9/wYAAAABAAAAAAADAAYAAAABAAAAAAD+/wcAAAABAAAAAAADAAcAAAABAAAAAAD//wgAAAABAAAAAAADAAgAAAABAAAAAAAAAAkAAAABAAAAAAADAAkAAAABAAAAAAABAAoAAAABAAAAAAACAAoAAAABAAAAAAADAAoAAAABAAAAAAA=")
+tile_set = SubResource("TileSet_4nl3v")
+
+[node name="Flag" parent="." instance=ExtResource("7_cvbi2")]
+position = Vector2(2608, 2728)
+
+[node name="Label6" type="Label" parent="."]
+offset_left = 1024.0
+offset_top = -40.0
+offset_right = 1132.0
+offset_bottom = 26.0
+theme_override_fonts/font = ExtResource("6_rjmri")
+theme_override_font_sizes/font_size = 16
+text = "Red Magnets!"
+autowrap_mode = 2
+
+[node name="Label4" type="Label" parent="."]
+offset_left = -1854.0
+offset_top = 736.0
+offset_right = -1787.0
+offset_bottom = 759.0
+theme_override_fonts/font = ExtResource("6_rjmri")
+theme_override_font_sizes/font_size = 16
+text = "Up Up UP!"
+
+[node name="Spikes" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(304, 1744)
+
+[node name="Spikes18" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(47.999985, -176)
+rotation = -3.133452
+
+[node name="Spikes19" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(88, -176)
+rotation = -3.133452
+
+[node name="Spikes20" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(128, -176)
+rotation = -3.133452
+
+[node name="Spikes21" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(168, -176)
+rotation = -3.133452
+
+[node name="Spikes22" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(207.99998, -176.00002)
+rotation = -3.133452
+
+[node name="Spikes23" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(247.99998, -176)
+rotation = -3.133452
+
+[node name="Spikes24" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(280, -176)
+rotation = -3.133452
+
+[node name="Spikes25" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(312.00003, -176)
+rotation = -3.133452
+
+[node name="Spikes26" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(352, -176)
+rotation = -3.133452
+
+[node name="Spikes27" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(384, -176)
+rotation = -3.133452
+
+[node name="Spikes28" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(416.00003, -176.00002)
+rotation = -3.133452
+
+[node name="Spikes29" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(448, -176)
+rotation = -3.133452
+
+[node name="Spikes30" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(488.00003, -176)
+rotation = -3.133452
+
+[node name="Spikes31" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(528, -176)
+rotation = -3.133452
+
+[node name="Spikes32" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(568, -176)
+rotation = -3.133452
+
+[node name="Spikes33" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(608, -176)
+rotation = -3.133452
+
+[node name="Spikes34" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(648.00006, -176)
+rotation = -3.133452
+
+[node name="Spikes35" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(688, -176)
+rotation = -3.133452
+
+[node name="Spikes36" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(727.99994, -176.00002)
+rotation = -3.133452
+
+[node name="Spikes37" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(768.00006, -176)
+rotation = -3.133452
+
+[node name="Spikes38" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(808, -176)
+rotation = -3.133452
+
+[node name="Spikes39" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(848, -176)
+rotation = -3.133452
+
+[node name="Spikes40" parent="." instance=ExtResource("5_er5cn")]
+z_index = 0
+position = Vector2(1232, 40)
+rotation = -1.5533065
+
+[node name="Spikes43" parent="." instance=ExtResource("5_er5cn")]
+z_index = 0
+position = Vector2(527.99994, 1008)
+rotation = 1.5844902
+
+[node name="Spikes44" parent="." instance=ExtResource("5_er5cn")]
+z_index = 0
+position = Vector2(496, 1040)
+rotation = 1.5844902
+
+[node name="Spikes45" parent="." instance=ExtResource("5_er5cn")]
+z_index = 0
+position = Vector2(464, 1072)
+rotation = 1.5844902
+
+[node name="Spikes46" parent="." instance=ExtResource("5_er5cn")]
+z_index = 0
+position = Vector2(1999.9998, 1071.9999)
+rotation = 0.032553077
+
+[node name="Spikes47" parent="." instance=ExtResource("5_er5cn")]
+z_index = 0
+position = Vector2(2023.9999, 1071.9999)
+rotation = 0.032553077
+
+[node name="Spikes48" parent="." instance=ExtResource("5_er5cn")]
+z_index = 0
+position = Vector2(2039.9998, 1071.9999)
+rotation = 0.032553077
+
+[node name="Spikes54" parent="." instance=ExtResource("5_er5cn")]
+z_index = 0
+position = Vector2(2192, 1968)
+rotation = -0.029071819
+
+[node name="Spikes60" parent="." instance=ExtResource("5_er5cn")]
+z_index = 0
+position = Vector2(2192, 1448)
+rotation = 1.6161293
+
+[node name="Spikes61" parent="." instance=ExtResource("5_er5cn")]
+z_index = 0
+position = Vector2(2192, 1488)
+rotation = 1.6161293
+
+[node name="Spikes62" parent="." instance=ExtResource("5_er5cn")]
+z_index = 0
+position = Vector2(2192.0002, 1528)
+rotation = 1.6161293
+
+[node name="Spikes63" parent="." instance=ExtResource("5_er5cn")]
+z_index = 0
+position = Vector2(2192, 1568)
+rotation = 1.6161293
+
+[node name="Spikes64" parent="." instance=ExtResource("5_er5cn")]
+z_index = 0
+position = Vector2(2192, 1600)
+rotation = 1.6161293
+
+[node name="Spikes65" parent="." instance=ExtResource("5_er5cn")]
+z_index = 0
+position = Vector2(2192, 1632)
+rotation = 1.6161293
+
+[node name="Spikes66" parent="." instance=ExtResource("5_er5cn")]
+z_index = 0
+position = Vector2(2192, 1672)
+rotation = 1.6161293
+
+[node name="Spikes67" parent="." instance=ExtResource("5_er5cn")]
+z_index = 0
+position = Vector2(2192.0002, 1704)
+rotation = 1.6161293
+
+[node name="Spikes68" parent="." instance=ExtResource("5_er5cn")]
+z_index = 0
+position = Vector2(2416, 1839.9999)
+rotation = 4.7246428
+
+[node name="Spikes55" parent="." instance=ExtResource("5_er5cn")]
+z_index = 0
+position = Vector2(2224, 1968)
+rotation = -0.029071819
+
+[node name="Spikes70" parent="." instance=ExtResource("5_er5cn")]
+z_index = 0
+position = Vector2(2200, 2416)
+rotation = -1.5258523
+
+[node name="Spikes56" parent="." instance=ExtResource("5_er5cn")]
+z_index = 0
+position = Vector2(2264.0002, 1968.0001)
+rotation = -0.029071819
+
+[node name="Spikes57" parent="." instance=ExtResource("5_er5cn")]
+z_index = 0
+position = Vector2(2304, 1968.0001)
+rotation = -0.029071819
+
+[node name="Spikes58" parent="." instance=ExtResource("5_er5cn")]
+z_index = 0
+position = Vector2(2336, 1968.0001)
+rotation = -0.029071819
+
+[node name="Spikes59" parent="." instance=ExtResource("5_er5cn")]
+z_index = 0
+position = Vector2(2352, 1968.0001)
+rotation = -0.018335225
+
+[node name="Spikes49" parent="." instance=ExtResource("5_er5cn")]
+z_index = 0
+position = Vector2(2063.9998, 1072)
+rotation = 0.032553077
+
+[node name="Spikes50" parent="." instance=ExtResource("5_er5cn")]
+z_index = 0
+position = Vector2(2095.9998, 1071.9999)
+rotation = 0.032553077
+
+[node name="Spikes51" parent="." instance=ExtResource("5_er5cn")]
+z_index = 0
+position = Vector2(2095.9998, 1071.9999)
+rotation = 0.032553077
+
+[node name="Spikes52" parent="." instance=ExtResource("5_er5cn")]
+z_index = 0
+position = Vector2(2119.9998, 1071.9999)
+rotation = 0.032553077
+
+[node name="Spikes53" parent="." instance=ExtResource("5_er5cn")]
+z_index = 0
+position = Vector2(2152.0002, 1072)
+rotation = 0.045229204
+
+[node name="Spikes41" parent="." instance=ExtResource("5_er5cn")]
+z_index = 0
+position = Vector2(1232, -32.000004)
+rotation = -1.5533065
+
+[node name="Spikes42" parent="." instance=ExtResource("5_er5cn")]
+z_index = 0
+position = Vector2(1232, 0)
+rotation = -1.5533065
+
+[node name="Spikes16" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(1040, 1936)
+
+[node name="Spikes17" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(1072, 1936)
+
+[node name="Spikes4" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(464, 1584.0001)
+rotation = -3.114106
+
+[node name="Spikes5" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(504, 1584.0001)
+rotation = -3.114106
+
+[node name="Spikes6" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(544, 1584)
+rotation = -3.114106
+
+[node name="Spikes7" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(583.99994, 1584.0001)
+rotation = -3.114106
+
+[node name="Spikes8" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(624, 1584.0001)
+rotation = -3.114106
+
+[node name="Spikes9" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(663.99994, 1584.0001)
+rotation = -3.114106
+
+[node name="Spikes10" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(696, 1584.0001)
+rotation = -3.114106
+
+[node name="Spikes11" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(736, 1584.0001)
+rotation = -3.114106
+
+[node name="Spikes12" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(776, 1584.0001)
+rotation = -3.114106
+
+[node name="Spikes13" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(816, 1584.0001)
+rotation = -3.114106
+
+[node name="Spikes14" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(856, 1584)
+rotation = -3.114106
+
+[node name="Spikes15" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(856, 1584)
+rotation = -3.114106
+
+[node name="Spikes2" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(264, 1744)
+
+[node name="Spikes3" parent="." instance=ExtResource("5_er5cn")]
+position = Vector2(224, 1744)
+
+[node name="Label7" type="Label" parent="."]
+offset_left = -1256.0
+offset_top = 840.0
+offset_right = -1175.0
+offset_bottom = 863.0
+theme_override_fonts/font = ExtResource("6_rjmri")
+theme_override_font_sizes/font_size = 16
+text = ":D"
+
+[node name="Label5" type="Label" parent="."]
+offset_left = -2426.0
+offset_top = -380.0
+offset_right = -2246.0
+offset_bottom = -357.0
+theme_override_fonts/font = ExtResource("6_rjmri")
+theme_override_font_sizes/font_size = 16
+text = "Hold Spsce to slow down"
+
+[node name="Label3" type="Label" parent="."]
+offset_left = 176.0
+offset_top = -8.0
+offset_right = 418.0
+offset_bottom = 35.0
+theme_override_fonts/font = ExtResource("6_rjmri")
+theme_override_font_sizes/font_size = 16
+text = "Red Magnets Retract You"
+autowrap_mode = 2
+
+[node name="Node2D" parent="." instance=ExtResource("7_cvbi2")]
+position = Vector2(-3780, -316)

@@ -1,0 +1,120 @@
+extends Control
+## Level select: a grid of every level in GameManager.levels.
+## Locked levels are greyed out; cleared ones are marked. Esc or Back returns to the main menu.
+
+const FONT := preload("res://Art/PixelifySans-VariableFont_wght.ttf")
+const COLUMNS := 5
+
+const COL_BG := Color(0.41692057, 0.31689563, 0.8363828)   # same purple as the game's clear color
+const COL_BTN := Color(0.0, 0.70, 0.94)
+const COL_BTN_HOVER := Color(0.35, 0.85, 1.0)
+const COL_DONE := Color(0.30, 0.80, 0.45)
+const COL_LOCKED := Color(0.32, 0.30, 0.45)
+const COL_EDGE := Color(0.05, 0.25, 0.40)
+
+func _ready() -> void:
+	Engine.time_scale = 1.0
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+
+	var bg := ColorRect.new()
+	bg.color = COL_BG
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(bg)
+
+	var root := VBoxContainer.new()
+	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.add_theme_constant_override("separation", 14)
+	root.alignment = BoxContainer.ALIGNMENT_CENTER
+	add_child(root)
+
+	var title := Label.new()
+	title.text = "SELECT LEVEL"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_override("font", FONT)
+	title.add_theme_font_size_override("font_size", 48)
+	title.add_theme_color_override("font_outline_color", COL_EDGE)
+	title.add_theme_constant_override("outline_size", 10)
+	root.add_child(title)
+
+	var done_count := GameManager.completed.size()
+	var sub := Label.new()
+	sub.text = "%d / %d cleared" % [done_count, GameManager.floors.size()]
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sub.add_theme_font_override("font", FONT)
+	sub.add_theme_font_size_override("font_size", 22)
+	root.add_child(sub)
+
+	var center := CenterContainer.new()
+	root.add_child(center)
+	var grid := GridContainer.new()
+	grid.columns = COLUMNS
+	grid.add_theme_constant_override("h_separation", 16)
+	grid.add_theme_constant_override("v_separation", 12)
+	center.add_child(grid)
+
+	var first_focus: Button = null
+	for i in GameManager.floors.size():
+		var b := _level_button(i)
+		grid.add_child(b)
+		if first_focus == null and not b.disabled and not GameManager.completed.has(i):
+			first_focus = b
+
+	var back := _make_button("Back", COL_BTN, Vector2(180, 52), 24)
+	back.pressed.connect(_back)
+	var back_row := CenterContainer.new()
+	back_row.add_child(back)
+	root.add_child(back_row)
+
+	if first_focus:
+		first_focus.grab_focus()
+
+func _level_button(i: int) -> Button:
+	var unlocked: bool = GameManager.is_unlocked(i)
+	var done: bool = GameManager.completed.has(i)
+	var text := "%d\n%s" % [i + 1, GameManager.level_name(i) if unlocked else "Locked"]
+	if done:
+		text += "\nCleared"
+	var col := COL_DONE if done else (COL_BTN if unlocked else COL_LOCKED)
+	var b := _make_button(text, col, Vector2(200, 88), 18)
+	b.disabled = not unlocked
+	b.pressed.connect(GameManager.start_level.bind(i))
+	return b
+
+func _make_button(text: String, col: Color, min_size: Vector2, font_size: int) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.custom_minimum_size = min_size
+	b.focus_mode = Control.FOCUS_ALL
+	b.add_theme_font_override("font", FONT)
+	b.add_theme_font_size_override("font_size", font_size)
+	b.add_theme_color_override("font_color", Color.WHITE)
+	b.add_theme_color_override("font_hover_color", Color.WHITE)
+	b.add_theme_color_override("font_focus_color", Color.WHITE)
+	b.add_theme_color_override("font_pressed_color", Color(1, 1, 0.7))
+	b.add_theme_color_override("font_disabled_color", Color(0.75, 0.73, 0.85))
+	b.add_theme_stylebox_override("normal", _box(col))
+	b.add_theme_stylebox_override("hover", _box(col.lerp(COL_BTN_HOVER, 0.45)))
+	b.add_theme_stylebox_override("focus", _box(col.lerp(Color.WHITE, 0.25), Color.WHITE))
+	b.add_theme_stylebox_override("pressed", _box(col.darkened(0.2)))
+	b.add_theme_stylebox_override("disabled", _box(COL_LOCKED))
+	b.pivot_offset = min_size / 2
+	b.mouse_entered.connect(func(): if not b.disabled: create_tween().tween_property(b, "scale", Vector2(1.06, 1.06), 0.08))
+	b.mouse_exited.connect(func(): create_tween().tween_property(b, "scale", Vector2.ONE, 0.08))
+	return b
+
+func _box(col: Color, edge: Color = COL_EDGE) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = col
+	s.border_color = edge
+	s.set_border_width_all(4)
+	s.set_corner_radius_all(10)
+	s.content_margin_left = 8
+	s.content_margin_right = 8
+	return s
+
+func _back() -> void:
+	get_tree().change_scene_to_file(GameManager.MAIN_MENU)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		_back()

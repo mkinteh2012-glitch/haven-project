@@ -1,0 +1,8 @@
+Audio by Juhani Junkala (SubspaceAudio), CC0 / public domain:
+- "The Essential Retro Video Game Sound Effects Collection [512 sounds]"
+  https://opengameart.org/content/512-sound-effects-8-bit-style
+- "5 Chiptunes (Action)" / Retro Game Music Pack
+  https://opengameart.org/content/5-chiptunes-action
+Sound effects in Audio/sfx were renamed after the game event they play for (launch.wav, glass.wav ...).
+Swap any file for another from the pack (keep the name) to change a sound.
+Music: menu.wav = "Title Screen", level.wav = "Level 1", core.wav = "Level 3" from the Retro Game Music Pack.

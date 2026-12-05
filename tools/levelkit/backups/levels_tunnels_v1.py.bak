@@ -1,0 +1,379 @@
+"""Haven level designs, carved-tunnel style (like the hand-made Level1-5).
+Run:  python tools/levelkit/levels.py Levels        (--show prints maps; add names to build only those)
+
+How a level is built: start from solid rock, carve rooms / caves / paths in ROUTE ORDER (each leaves a
+hidden waypoint for the bot), finalize() outlines everything with 1-tile walls, then hazards go onto the
+tunnel surfaces. Path widths: 3 = squeeze, 5 = normal, 7 = wide. Coordinates are 32px cells, y down.
+Physics budget: one launch ~23 cells up; touching anything refills the launch; red contact = 1200px/s shove
+(never put red where it blocks a narrow tunnel or near the flag); glass needs cracks + speed, or a cannon.
+"""
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gen import Grid, to_tscn
+
+
+# ======================================================================== basics (no hazards)
+def burrow():
+    g = Grid(110, 72)
+    g.room(3, 54, 14, 62)
+    g.path([(14, 60), (30, 60)], 3)
+    g.path([(30, 60), (44, 46)], 5)
+    g.room(42, 38, 58, 50)
+    g.path([(55, 38), (55, 22)], 3)
+    g.cave(66, 18, 11, 6)
+    g.path([(74, 22), (88, 36)], 5)
+    g.room(86, 36, 100, 48)
+    g.path([(94, 48), (94, 58)], 3)
+    g.room(86, 58, 104, 66)
+    g.finalize()
+    g.solid(46, 46, 49, 46); g.solid(52, 42, 55, 42)
+    g.on_floor(6, 'P', 54); g.on_floor(100, 'F', 58)
+    g.arrow(10, 58, 'r')
+    g.label(4, 55, "Burrow")
+    g.label(4, 56, "Squeeze through, keep moving")
+    return g
+
+
+def ricochet():
+    g = Grid(62, 100)
+    g.room(4, 86, 18, 96)
+    g.path([(11, 86), (11, 70)], 5)
+    g.path([(11, 70), (26, 56)], 5)
+    g.room(22, 40, 40, 58)
+    g.path([(36, 40), (36, 26)], 3)
+    g.path([(36, 26), (26, 16)], 5); g.path([(36, 26), (46, 16)], 5)     # fork around a wedge
+    g.path([(26, 16), (36, 6)], 5); g.path([(46, 16), (36, 6)], 5)
+    g.path([(36, 6), (52, 6)], 3)
+    g.room(50, 2, 58, 10)
+    g.finalize()
+    g.solid(22, 52, 27, 52); g.solid(34, 47, 40, 47)
+    g.on_floor(8, 'P', 86); g.on_floor(56, 'F', 2)
+    g.arrow(11, 82, 'u')
+    g.label(5, 87, "Ricochet")
+    g.label(5, 88, "Walls refill your launch")
+    return g
+
+
+def undertow():
+    g = Grid(100, 80)
+    g.room(3, 3, 14, 11)
+    g.path([(14, 9), (30, 25)], 5)
+    g.path([(30, 25), (16, 39)], 5)
+    g.path([(16, 39), (40, 63)], 5)
+    g.cave(52, 64, 18, 7)
+    g.path([(68, 64), (76, 64)], 3)
+    g.path([(76, 64), (76, 28)], 5)
+    g.path([(76, 28), (88, 16)], 5)
+    g.room(84, 6, 96, 16)
+    g.finalize()
+    g.solid(44, 66, 46, 71); g.solid(58, 63, 60, 71)
+    g.solid(74, 52, 75, 52); g.solid(77, 44, 78, 44); g.solid(74, 36, 75, 36)
+    g.on_floor(5, 'P', 3); g.on_floor(92, 'F', 6)
+    g.arrow(12, 7, 'dr')
+    g.label(4, 4, "Undertow")
+    g.label(4, 5, "Down, down... then up")
+    return g
+
+
+# ======================================================================== spikes
+def spike_alley():
+    g = Grid(130, 60)
+    g.room(3, 40, 13, 48)
+    g.path([(13, 46), (40, 46)], 5)
+    g.room(40, 36, 56, 50)
+    g.path([(56, 38), (70, 24)], 5)
+    g.path([(70, 24), (100, 24)], 3)
+    g.room(100, 16, 116, 30)
+    g.path([(112, 16), (112, 6)], 3)
+    g.room(104, 2, 124, 8)
+    g.finalize()
+    for a, b in [(16, 22), (26, 32), (36, 38)]: g.spike_ceiling(a, b, 44, 45)
+    g.spike_floor(41, 55, 40, 50)
+    g.solid(45, 47, 46, 50); g.solid(51, 44, 52, 50)
+    g.spike_floor(74, 78, 23, 25); g.spike_ceiling(82, 86, 23, 25); g.spike_floor(90, 94, 23, 25)
+    g.spike_floor(104, 112, 20, 30)
+    g.on_floor(5, 'P', 40); g.on_floor(120, 'F', 2)
+    g.label(3, 41, "Spike Alley")
+    g.label(3, 42, "Pillar tops are safe")
+    return g
+
+
+def thorn_tunnels():
+    g = Grid(120, 60)
+    g.room(3, 8, 13, 16)
+    g.path([(13, 14), (28, 14)], 5)
+    g.path([(28, 14), (28, 34)], 5)
+    g.room(18, 34, 40, 44)
+    g.path([(40, 40), (60, 40)], 3)
+    g.path([(60, 40), (72, 28)], 5)
+    g.cave(82, 24, 10, 6)
+    g.path([(90, 22), (104, 22)], 3)
+    g.path([(104, 22), (104, 8)], 5)
+    g.room(98, 2, 116, 8)
+    g.finalize()
+    g.spike_lwall(26, 26, 20, 24); g.spike_rwall(30, 30, 27, 31)
+    g.spike_floor(19, 39, 34, 44)
+    g.solid(28, 42, 31, 44); g.on_floor(29, 's', 38)
+    g.spike_ceiling(44, 48, 39, 41); g.spike_ceiling(54, 58, 39, 41)
+    g.spike_ceiling(76, 88, 18, 22); g.on_floor(80, 's', 24)
+    g.spike_lwall(102, 102, 12, 16)
+    g.on_floor(5, 'P', 8); g.on_floor(112, 'F', 2)
+    g.label(3, 9, "Thorn Tunnels")
+    g.label(3, 10, "Blue star blocks heal a crack")
+    return g
+
+
+# ======================================================================== glass
+def shatter():
+    g = Grid(100, 50)
+    g.room(3, 20, 15, 30)
+    g.path([(15, 28), (34, 28)], 5)
+    g.room(34, 18, 50, 32)
+    g.path([(50, 20), (64, 6)], 5)
+    g.cave(74, 8, 9, 5)
+    g.path([(80, 12), (80, 32)], 5)
+    g.room(70, 32, 92, 42)
+    g.finalize()
+    g.spike_floor(8, 11, 20, 30)
+    g.plug(24, 20, 24, 34)
+    g.on_floor(38, 's', 18); g.on_floor(39, 's', 18)
+    g.solid(43, 18, 47, 22); g.spike_ceiling(43, 47, 23, 23)
+    g.plug(57, 8, 57, 18)
+    g.plug(77, 22, 83, 22)
+    g.spike_floor(72, 74, 32, 42)
+    g.on_floor(5, 'P', 20); g.on_floor(88, 'F', 32)
+    g.label(3, 21, "Shatter")
+    g.label(3, 22, "Cracked + fast = smash glass")
+    g.label(35, 26, "Healing removes cracks...")
+    g.label(68, 4, "Crash down through the glass")
+    return g
+
+
+def glass_maze():
+    g = Grid(130, 50)
+    g.room(3, 30, 13, 40)
+    g.path([(13, 38), (30, 38)], 5)
+    g.room(30, 26, 46, 42)
+    g.path([(46, 40), (76, 40)], 3)                       # low road (glass)
+    g.path([(40, 26), (56, 10)], 5)                       # high road (no glass, longer)
+    g.cave(64, 8, 8, 4)
+    g.path([(70, 10), (80, 24)], 5)
+    g.room(76, 24, 92, 42)
+    g.path([(92, 30), (112, 30)], 5)
+    g.room(112, 22, 126, 36)
+    g.finalize()
+    g.spike_ceiling(16, 20, 35, 37)
+    g.plug(60, 36, 60, 44)
+    g.plug(98, 26, 98, 34); g.spike_ceiling(101, 103, 27, 29); g.plug(106, 26, 106, 34)
+    g.on_floor(5, 'P', 30); g.on_floor(122, 'F', 22)
+    g.arrow(44, 37, 'r'); g.arrow(40, 30, 'u')
+    g.label(3, 31, "Glass Maze")
+    g.label(3, 32, "Two roads - glass or the long way")
+    return g
+
+
+# ======================================================================== magnets
+def blue_drift():
+    g = Grid(100, 64)
+    g.room(3, 20, 13, 28)
+    g.path([(13, 26), (34, 26)], 5)
+    g.path([(34, 26), (34, 46)], 5)
+    g.room(26, 46, 50, 56)
+    g.path([(50, 50), (70, 50)], 3)
+    g.path([(70, 50), (84, 36)], 5)
+    g.path([(84, 36), (84, 14)], 5)
+    g.room(76, 4, 96, 14)
+    g.finalize()
+    g.wall_to(20, 23, 23, 23, 'B'); g.spike_floor(19, 24, 24, 28)
+    g.wall_to(31, 32, 31, 34, 'B'); g.spike_rwall(36, 36, 38, 41)
+    g.wall_to(37, 57, 39, 57, 'B'); g.spike_floor(33, 36, 46, 56); g.spike_floor(40, 43, 46, 56)
+    g.wall_to(58, 48, 60, 48, 'B')
+    g.wall_to(81, 28, 81, 30, 'B'); g.wall_to(87, 20, 87, 22, 'B')
+    g.on_floor(5, 'P', 20); g.on_floor(92, 'F', 4)
+    g.label(3, 21, "Blue Drift")
+    g.label(3, 22, "Blue magnets grab you - launch hard to break free")
+    return g
+
+
+def red_rise():
+    """Gentle red magnet intro: no spikes."""
+    g = Grid(110, 60)
+    g.room(3, 40, 17, 50)
+    g.path([(14, 40), (14, 16)], 5)
+    g.room(8, 6, 26, 16)
+    g.path([(26, 12), (40, 26)], 5)
+    g.room(40, 26, 58, 36)
+    g.path([(56, 26), (56, 8)], 5)
+    g.cave(68, 6, 10, 4)
+    g.path([(76, 8), (92, 8)], 3)
+    g.path([(92, 8), (92, 30)], 5)
+    g.room(84, 30, 104, 40)
+    g.finalize()
+    g.wall_to(13, 51, 15, 51, 'R')                     # pad under the first shaft
+    g.wall_to(39, 30, 39, 32, 'R')                     # a red wall that shoves you right
+    g.wall_to(55, 37, 57, 37, 'R')                     # pad under the second shaft
+    g.on_floor(5, 'P', 40); g.on_floor(100, 'F', 30)
+    g.arrow(10, 48, 'r')
+    g.label(3, 41, "Red Rise")
+    g.label(3, 42, "Red magnets push you AWAY")
+    g.label(3, 43, "Land on the red block and bounce up")
+    g.label(42, 27, "Red walls shove you too")
+    return g
+
+
+def magnet_lift():
+    g = Grid(64, 104)
+    g.room(2, 92, 14, 100)
+    g.path([(10, 92), (10, 72)], 5)
+    g.path([(10, 72), (26, 72)], 3)
+    g.room(26, 62, 36, 76)
+    g.path([(31, 62), (31, 40)], 5)
+    g.path([(31, 40), (48, 40)], 3)
+    g.room(48, 34, 58, 46)
+    g.path([(53, 34), (53, 12)], 5)
+    g.path([(53, 12), (36, 12)], 3)
+    g.room(22, 4, 36, 16)
+    g.finalize()
+    g.wall_to(9, 101, 11, 101, 'R'); g.spike_rwall(12, 12, 78, 81)
+    g.wall_to(30, 77, 32, 77, 'R'); g.wall_to(28, 50, 28, 52, 'B')
+    g.wall_to(52, 47, 54, 47, 'R'); g.spike_lwall(51, 51, 20, 24)
+    g.spike_floor(4, 6, 92, 100)
+    g.on_floor(8, 'P', 92); g.on_floor(26, 'F', 4)
+    g.label(3, 93, "Magnet Lift")
+    g.label(3, 94, "Red pads launch you up the shafts")
+    return g
+
+
+def magnet_maze():
+    g = Grid(84, 60)
+    rows = [52, 42, 32, 22, 12]
+    for i, y in enumerate(rows):
+        a, b = (6, 76) if i % 2 == 0 else (76, 6)
+        g.path([(a, y), (b, y)], 5)
+        if i + 1 < len(rows):
+            g.path([(b, y), (b, rows[i + 1])], 5)
+    g.finalize()
+    for x, y in [(76, 55), (6, 45), (76, 35), (6, 25)]:
+        g.wall_to(x - 1, y, x + 1, y, 'R')
+    g.spike_floor(28, 34, 50, 54); g.wall_to(44, 49, 46, 49, 'B'); g.spike_floor(42, 48, 50, 54)
+    g.spike_ceiling(40, 48, 40, 42); g.on_floor(20, 's', 40)
+    g.wall_to(40, 35, 41, 35, 'B'); g.spike_floor(37, 39, 30, 34); g.spike_floor(42, 44, 30, 34)
+    g.spike_ceiling(15, 25, 20, 22); g.spike_floor(50, 56, 20, 24)
+    g.spike_ceiling(30, 40, 10, 12)
+    g.on_floor(9, 'P', 50); g.on_floor(72, 'F', 10)
+    g.label(2, 47, "Magnet Maze")
+    g.label(2, 48, "Each turn has a red pad - bounce up")
+    return g
+
+
+# ======================================================================== cannons
+def cannonade():
+    g = Grid(76, 50)
+    g.room(3, 30, 13, 42)
+    g.path([(13, 36), (50, 36)], 5)
+    g.room(50, 28, 64, 44)
+    g.path([(60, 28), (60, 10)], 5)
+    g.cave(60, 6, 8, 4)
+    g.path([(52, 7), (26, 7)], 5)
+    g.room(14, 2, 26, 12)
+    g.finalize()
+    g.set(8, 36, '6'); g.plug(20, 33, 20, 39)          # cannon shots stay short: gravity drags the ball
+    g.spike_ceiling(30, 44, 33, 35)
+    g.set(60, 39, '8'); g.plug(58, 26, 62, 26)
+    g.set(66, 7, '4'); g.plug(54, 4, 54, 10)
+    g.spike_floor(52, 55, 28, 44)
+    g.on_floor(5, 'P', 30); g.on_floor(18, 'F', 2)
+    g.label(3, 31, "Cannonade")
+    g.label(3, 32, "Hop into the cannon")
+    g.label(3, 33, "Cannon shots smash glass")
+    return g
+
+
+def cannon_run():
+    g = Grid(110, 60)
+    g.room(3, 40, 13, 52)
+    g.path([(13, 46), (40, 46)], 5)
+    g.room(40, 38, 54, 54)
+    g.path([(50, 38), (50, 20)], 5)
+    g.room(42, 10, 60, 20)
+    g.path([(60, 14), (86, 14)], 5)
+    g.room(86, 8, 98, 22)
+    g.path([(92, 22), (92, 42)], 5)
+    g.room(84, 42, 104, 52)
+    g.finalize()
+    g.set(9, 46, '6'); g.plug(18, 43, 18, 49)
+    g.spike_ceiling(24, 36, 43, 45)
+    g.set(50, 48, '8'); g.plug(48, 36, 52, 36)
+    g.set(48, 14, '6'); g.plug(61, 11, 61, 17)
+    g.spike_floor(66, 74, 15, 17)
+    g.set(92, 12, '2'); g.plug(90, 26, 94, 26)
+    g.spike_floor(86, 90, 42, 52)
+    g.on_floor(5, 'P', 40); g.on_floor(100, 'F', 42)
+    g.label(3, 41, "Cannon Run")
+    g.label(3, 42, "Four cannons, one route")
+    return g
+
+
+def finale():
+    g = Grid(146, 80)
+    g.room(3, 64, 13, 74)
+    g.path([(13, 72), (36, 72)], 5)
+    g.room(38, 60, 54, 76)
+    g.path([(54, 64), (70, 48)], 5)
+    g.room(64, 42, 78, 50)
+    g.path([(71, 42), (71, 22), (76, 18)], 5)
+    g.cave(82, 18, 10, 5)
+    g.path([(92, 18), (126, 18)], 3)
+    g.room(126, 10, 140, 28)
+    g.finalize()
+    g.spike_ceiling(18, 30, 69, 71)
+    g.plug(36, 60, 37, 78)
+    g.on_floor(46, 's', 60)
+    g.wall_to(60, 52, 66, 58, 'B')
+    g.wall_to(70, 51, 72, 51, 'R')
+    g.spike_lwall(69, 69, 30, 34)
+    g.set(88, 18, '6'); g.plug(104, 16, 104, 20); g.plug(114, 16, 114, 20)
+    g.spike_floor(128, 132, 10, 28)
+    g.on_floor(5, 'P', 64); g.on_floor(136, 'F', 10)
+    g.label(3, 65, "FINALE")
+    g.label(3, 66, "Everything you have learned")
+    return g
+
+
+def _pull_signs(g):
+    """Start-room signs sit a few rows above the ball so the zoomed camera shows them."""
+    px, py = next((x, y) for y in range(g.h) for x in range(g.w) if g.g[y][x] == 'P')
+    near = [i for i, (x, y, t) in enumerate(g.labels) if abs(x - px) < 16 and py - 14 < y < py]
+    if near:
+        top = min(g.labels[i][1] for i in near)
+        shift = max(0, (py - 6) - top)
+        for i in near:
+            x, y, t = g.labels[i]; g.labels[i] = (x, y + shift, t)
+
+
+LEVELS = {
+    'OpenFields': burrow, 'Ricochet': ricochet, 'Canyon': undertow,
+    'SpikeAlley': spike_alley, 'ThornGarden': thorn_tunnels,
+    'Shatter': shatter, 'Glasshouse': glass_maze,
+    'BlueDrift': blue_drift, 'RedRise': red_rise, 'MagnetLift': magnet_lift, 'MagnetMaze': magnet_maze,
+    'Cannonade': cannonade, 'Skyway': cannon_run, 'Finale': finale,
+}
+
+if __name__ == '__main__':
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    outdir = args[0] if args else None
+    only = set(args[1:])
+    ok = True
+    for name, fn in LEVELS.items():
+        if only and name not in only:
+            continue
+        g = fn()
+        _pull_signs(g)
+        if '--show' in sys.argv or not outdir:
+            print(f'== {name} ({g.w}x{g.h})\n{g.show()}')
+        errs = g.check()
+        if errs: ok = False; print(name, 'ERRORS:', errs)
+        if outdir:
+            with open(os.path.join(outdir, f'{name}.tscn'), 'w', encoding='utf8', newline='\n') as f:
+                f.write(to_tscn(g))
+    sys.exit(0 if ok else 1)

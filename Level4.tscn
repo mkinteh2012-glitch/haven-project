@@ -1,4 +1,4 @@
-[gd_scene load_steps=0 format=4 uid="uid://b028hvbvcgn2m"]
+[gd_scene format=4 uid="uid://b3cd7qm0ia0iy"]
 
 [ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://player.tscn" id="1_0vw6x"]
 [ext_resource type="Script" uid="uid://clcv07gdpgsxo" path="res://Code/camera_2d.gd" id="2_cgold"]
@@ -128,15 +128,6 @@ offset_bottom = 1047.0
 theme_override_fonts/font = ExtResource("5_gkwbp")
 theme_override_font_sizes/font_size = 16
 text = "Going at max speed will free you from blue magnet"
-
-[node name="Label6" type="Label" parent="." unique_id=197193772]
-offset_left = -192.0
-offset_right = -84.0
-offset_bottom = 66.0
-theme_override_fonts/font = ExtResource("5_gkwbp")
-theme_override_font_sizes/font_size = 16
-text = "*Short Level"
-autowrap_mode = 2
 
 [node name="Label4" type="Label" parent="." unique_id=1202717406]
 offset_left = -1854.0

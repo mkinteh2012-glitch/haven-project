@@ -1,0 +1,764 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://player.tscn" id="1_player"]
+[ext_resource type="Script" uid="uid://clcv07gdpgsxo" path="res://Code/camera_2d.gd" id="2_camera"]
+[ext_resource type="Texture2D" uid="uid://c5ei38w7n4a0w" path="res://Art/pixil-frame-0-6.png" id="3_tiles"]
+[ext_resource type="Texture2D" uid="uid://damhfmii3gapr" path="res://Art/pixil-frame-0-14.png" id="4_walls"]
+[ext_resource type="PackedScene" uid="uid://c54q6fv0b3dt3" path="res://spikes.tscn" id="5_spikes"]
+[ext_resource type="FontFile" uid="uid://cqqankfdnlg0n" path="res://Art/PixelifySans-VariableFont_wght.ttf" id="6_font"]
+[ext_resource type="PackedScene" uid="uid://b0aly4ak01qy3" path="res://flag.tscn" id="7_flag"]
+
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_typed"]
+texture = ExtResource("3_tiles")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:0/0/custom_data_0 = &"breakable"
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0/custom_data_0 = &"slow"
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0/custom_data_0 = &"bmagnet"
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0/custom_data_0 = &"Portal"
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0/custom_data_0 = &"rmagnet"
+2:2/0 = 0
+3:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_typed"]
+physics_layer_0/collision_layer = 1
+custom_data_layer_0/name = "Block_type"
+custom_data_layer_0/type = 21
+sources/0 = SubResource("TileSetAtlasSource_typed")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_walls"]
+texture = ExtResource("4_walls")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_walls"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_walls")
+
+[node name="Node2D" type="Node2D"]
+
+[node name="player" parent="." instance=ExtResource("1_player")]
+position = Vector2(208, 3024)
+
+[node name="Camera2D" type="Camera2D" parent="player" groups=["Camera"]]
+zoom = Vector2(1.5, 1.5)
+script = ExtResource("2_camera")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AABXAAoAAAAAAAEAAFBlAAoAAAAAAAEAADBlAAsAAAAAAAEAADBMAA8AAAABAAAAAABEABYAAAABAAEAAABkABYAAAAAAAAAAABlABYAAAAAAAAAAABmABYAAAAAAAAAAABEABcAAAABAAEAAABEABgAAAABAAEAAABEACIAAAABAAEAAABEACMAAAABAAEAAABEACQAAAABAAEAAAAzADAAAAAAAAAAAAAzADEAAAAAAAAAAAAzADIAAAAAAAAAAAAzADMAAAAAAAAAAAAzADQAAAAAAAAAAACYAEsAAAABAAEAAACZAEsAAAABAAEAAACaAEsAAAABAAEAAAA=")
+tile_set = SubResource("TileSet_typed")
+
+[node name="TileMapLayer2" type="TileMapLayer" parent="."]
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AABJAAQAAAAAAAAAAABKAAQAAAAAAAAAAABLAAQAAAAAAAAAAABMAAQAAAAAAAAAAABNAAQAAAAAAAAAAABOAAQAAAAAAAAAAABPAAQAAAAAAAAAAABQAAQAAAAAAAAAAABRAAQAAAAAAAAAAABSAAQAAAAAAAAAAABTAAQAAAAAAAAAAABGAAUAAAAAAAAAAABHAAUAAAAAAAAAAABIAAUAAAAAAAAAAABJAAUAAAAAAAAAAABTAAUAAAAAAAAAAABUAAUAAAAAAAAAAABVAAUAAAAAAAAAAABWAAUAAAAAAAAAAABEAAYAAAAAAAAAAABFAAYAAAAAAAAAAABGAAYAAAAAAAAAAABWAAYAAAAAAAAAAABXAAYAAAAAAAAAAABYAAYAAAAAAAAAAABDAAcAAAAAAAAAAABEAAcAAAAAAAAAAABYAAcAAAAAAAAAAABZAAcAAAAAAAAAAABaAAcAAAAAAAAAAABbAAcAAAAAAAAAAABcAAcAAAAAAAAAAABdAAcAAAAAAAAAAABeAAcAAAAAAAAAAABfAAcAAAAAAAAAAABgAAcAAAAAAAAAAABhAAcAAAAAAAAAAABiAAcAAAAAAAAAAABjAAcAAAAAAAAAAABkAAcAAAAAAAAAAABlAAcAAAAAAAAAAABmAAcAAAAAAAAAAABnAAcAAAAAAAAAAABBAAgAAAAAAAAAAABCAAgAAAAAAAAAAABDAAgAAAAAAAAAAABnAAgAAAAAAAAAAABoAAgAAAAAAAAAAABAAAkAAAAAAAAAAABBAAkAAAAAAAAAAABoAAkAAAAAAAAAAAA+AAoAAAAAAAAAAAA/AAoAAAAAAAAAAABAAAoAAAAAAAAAAABoAAoAAAAAAAAAAAA9AAsAAAAAAAAAAAA+AAsAAAAAAAAAAABoAAsAAAAAAAAAAAA8AAwAAAAAAAAAAAA9AAwAAAAAAAAAAABoAAwAAAAAAAAAAAA8AA0AAAAAAAAAAABYAA0AAAAAAAAAAABZAA0AAAAAAAAAAABaAA0AAAAAAAAAAABbAA0AAAAAAAAAAABcAA0AAAAAAAAAAABdAA0AAAAAAAAAAABeAA0AAAAAAAAAAABfAA0AAAAAAAAAAABgAA0AAAAAAAAAAABhAA0AAAAAAAAAAABiAA0AAAAAAAAAAABoAA0AAAAAAAAAAAA8AA4AAAAAAAAAAABGAA4AAAAAAAAAAABWAA4AAAAAAAAAAABXAA4AAAAAAAAAAABYAA4AAAAAAAAAAABiAA4AAAAAAAAAAABoAA4AAAAAAAAAAAA8AA8AAAAAAAAAAABFAA8AAAAAAAAAAABGAA8AAAAAAAAAAABHAA8AAAAAAAAAAABIAA8AAAAAAAAAAABJAA8AAAAAAAAAAABTAA8AAAAAAAAAAABUAA8AAAAAAAAAAABVAA8AAAAAAAAAAABWAA8AAAAAAAAAAABiAA8AAAAAAAAAAABoAA8AAAAAAAAAAAA8ABAAAAAAAAAAAABEABAAAAAAAAAAAABFABAAAAAAAAAAAABJABAAAAAAAAAAAABKABAAAAAAAAAAAABLABAAAAAAAAAAAABMABAAAAAAAAAAAABNABAAAAAAAAAAAABOABAAAAAAAAAAAABPABAAAAAAAAAAAABQABAAAAAAAAAAAABRABAAAAAAAAAAAABSABAAAAAAAAAAAABTABAAAAAAAAAAAABiABAAAAAAAAAAAABoABAAAAAAAAAAAAA8ABEAAAAAAAAAAABEABEAAAAAAAAAAABiABEAAAAAAAAAAABoABEAAAAAAAAAAAA8ABIAAAAAAAAAAABEABIAAAAAAAAAAABiABIAAAAAAAAAAABoABIAAAAAAAAAAAA8ABMAAAAAAAAAAABEABMAAAAAAAAAAABiABMAAAAAAAAAAABoABMAAAAAAAAAAAA8ABQAAAAAAAAAAABEABQAAAAAAAAAAABiABQAAAAAAAAAAABoABQAAAAAAAAAAAA8ABUAAAAAAAAAAABEABUAAAAAAAAAAABiABUAAAAAAAAAAABoABUAAAAAAAAAAACRABUAAAAAAAAAAACSABUAAAAAAAAAAACTABUAAAAAAAAAAACUABUAAAAAAAAAAACVABUAAAAAAAAAAACWABUAAAAAAAAAAACXABUAAAAAAAAAAACYABUAAAAAAAAAAACZABUAAAAAAAAAAACaABUAAAAAAAAAAACbABUAAAAAAAAAAACcABUAAAAAAAAAAACdABUAAAAAAAAAAACeABUAAAAAAAAAAACfABUAAAAAAAAAAACgABUAAAAAAAAAAAChABUAAAAAAAAAAACiABUAAAAAAAAAAACjABUAAAAAAAAAAACkABUAAAAAAAAAAAClABUAAAAAAAAAAAA8ABYAAAAAAAAAAABiABYAAAAAAAAAAABoABYAAAAAAAAAAACRABYAAAAAAAAAAAClABYAAAAAAAAAAAA8ABcAAAAAAAAAAABiABcAAAAAAAAAAABoABcAAAAAAAAAAACRABcAAAAAAAAAAAClABcAAAAAAAAAAAA8ABgAAAAAAAAAAABiABgAAAAAAAAAAABoABgAAAAAAAAAAACRABgAAAAAAAAAAAClABgAAAAAAAAAAAA8ABkAAAAAAAAAAABEABkAAAAAAAAAAABiABkAAAAAAAAAAABoABkAAAAAAAAAAACRABkAAAAAAAAAAAClABkAAAAAAAAAAAA8ABoAAAAAAAAAAABEABoAAAAAAAAAAABiABoAAAAAAAAAAABoABoAAAAAAAAAAACRABoAAAAAAAAAAAClABoAAAAAAAAAAAA8ABsAAAAAAAAAAABEABsAAAAAAAAAAABiABsAAAAAAAAAAABoABsAAAAAAAAAAACRABsAAAAAAAAAAAClABsAAAAAAAAAAAA8ABwAAAAAAAAAAABEABwAAAAAAAAAAABiABwAAAAAAAAAAABoABwAAAAAAAAAAACRABwAAAAAAAAAAAClABwAAAAAAAAAAAA8AB0AAAAAAAAAAABEAB0AAAAAAAAAAABiAB0AAAAAAAAAAABoAB0AAAAAAAAAAACRAB0AAAAAAAAAAAClAB0AAAAAAAAAAAA8AB4AAAAAAAAAAABEAB4AAAAAAAAAAABiAB4AAAAAAAAAAABoAB4AAAAAAAAAAACRAB4AAAAAAAAAAAClAB4AAAAAAAAAAAA8AB8AAAAAAAAAAABEAB8AAAAAAAAAAABiAB8AAAAAAAAAAABoAB8AAAAAAAAAAACRAB8AAAAAAAAAAACSAB8AAAAAAAAAAACTAB8AAAAAAAAAAACUAB8AAAAAAAAAAACVAB8AAAAAAAAAAACWAB8AAAAAAAAAAACXAB8AAAAAAAAAAACYAB8AAAAAAAAAAACZAB8AAAAAAAAAAACfAB8AAAAAAAAAAACgAB8AAAAAAAAAAAChAB8AAAAAAAAAAACiAB8AAAAAAAAAAACjAB8AAAAAAAAAAACkAB8AAAAAAAAAAAClAB8AAAAAAAAAAAA8ACAAAAAAAAAAAABEACAAAAAAAAAAAABiACAAAAAAAAAAAABoACAAAAAAAAAAAACZACAAAAAAAAAAAACfACAAAAAAAAAAAAA8ACEAAAAAAAAAAABEACEAAAAAAAAAAABiACEAAAAAAAAAAABoACEAAAAAAAAAAACZACEAAAAAAAAAAACfACEAAAAAAAAAAAA8ACIAAAAAAAAAAABiACIAAAAAAAAAAABoACIAAAAAAAAAAACZACIAAAAAAAAAAACfACIAAAAAAAAAAAA8ACMAAAAAAAAAAABiACMAAAAAAAAAAABoACMAAAAAAAAAAACZACMAAAAAAAAAAACfACMAAAAAAAAAAAA8ACQAAAAAAAAAAABiACQAAAAAAAAAAABoACQAAAAAAAAAAACZACQAAAAAAAAAAACfACQAAAAAAAAAAAA8ACUAAAAAAAAAAABEACUAAAAAAAAAAABiACUAAAAAAAAAAABoACUAAAAAAAAAAACZACUAAAAAAAAAAACfACUAAAAAAAAAAAA8ACYAAAAAAAAAAABEACYAAAAAAAAAAABiACYAAAAAAAAAAABoACYAAAAAAAAAAACZACYAAAAAAAAAAACfACYAAAAAAAAAAAA8ACcAAAAAAAAAAABEACcAAAAAAAAAAABiACcAAAAAAAAAAABoACcAAAAAAAAAAACZACcAAAAAAAAAAACfACcAAAAAAAAAAAA8ACgAAAAAAAAAAABEACgAAAAAAAAAAABiACgAAAAAAAAAAABoACgAAAAAAAAAAABpACgAAAAAAAAAAABwACgAAAAAAAAAAABxACgAAAAAAAAAAAByACgAAAAAAAAAAABzACgAAAAAAAAAAAB0ACgAAAAAAAAAAAB1ACgAAAAAAAAAAAB2ACgAAAAAAAAAAAB3ACgAAAAAAAAAAAB4ACgAAAAAAAAAAAB5ACgAAAAAAAAAAAB6ACgAAAAAAAAAAAB7ACgAAAAAAAAAAAB8ACgAAAAAAAAAAACZACgAAAAAAAAAAACfACgAAAAAAAAAAAA8ACkAAAAAAAAAAABEACkAAAAAAAAAAABiACkAAAAAAAAAAABpACkAAAAAAAAAAABqACkAAAAAAAAAAABsACkAAAAAAAAAAABtACkAAAAAAAAAAABuACkAAAAAAAAAAABvACkAAAAAAAAAAABwACkAAAAAAAAAAAB8ACkAAAAAAAAAAAB9ACkAAAAAAAAAAAB+ACkAAAAAAAAAAAB/ACkAAAAAAAAAAACAACkAAAAAAAAAAACZACkAAAAAAAAAAACfACkAAAAAAAAAAAA8ACoAAAAAAAAAAABEACoAAAAAAAAAAABiACoAAAAAAAAAAABjACoAAAAAAAAAAABqACoAAAAAAAAAAABrACoAAAAAAAAAAABsACoAAAAAAAAAAACAACoAAAAAAAAAAACBACoAAAAAAAAAAACCACoAAAAAAAAAAACDACoAAAAAAAAAAACZACoAAAAAAAAAAACfACoAAAAAAAAAAAA7ACsAAAAAAAAAAAA8ACsAAAAAAAAAAABEACsAAAAAAAAAAABjACsAAAAAAAAAAABkACsAAAAAAAAAAACDACsAAAAAAAAAAACEACsAAAAAAAAAAACFACsAAAAAAAAAAACZACsAAAAAAAAAAACfACsAAAAAAAAAAAA6ACwAAAAAAAAAAAA7ACwAAAAAAAAAAABEACwAAAAAAAAAAABkACwAAAAAAAAAAABlACwAAAAAAAAAAACFACwAAAAAAAAAAACGACwAAAAAAAAAAACZACwAAAAAAAAAAACfACwAAAAAAAAAAAAHAC0AAAAAAAAAAAAIAC0AAAAAAAAAAAAJAC0AAAAAAAAAAAAKAC0AAAAAAAAAAAALAC0AAAAAAAAAAAAMAC0AAAAAAAAAAAANAC0AAAAAAAAAAAAOAC0AAAAAAAAAAAAPAC0AAAAAAAAAAAAQAC0AAAAAAAAAAAARAC0AAAAAAAAAAAASAC0AAAAAAAAAAAATAC0AAAAAAAAAAAAUAC0AAAAAAAAAAAAVAC0AAAAAAAAAAAAWAC0AAAAAAAAAAAAXAC0AAAAAAAAAAAAYAC0AAAAAAAAAAAAZAC0AAAAAAAAAAAAaAC0AAAAAAAAAAAAbAC0AAAAAAAAAAAAcAC0AAAAAAAAAAAAdAC0AAAAAAAAAAAAeAC0AAAAAAAAAAAAfAC0AAAAAAAAAAAAgAC0AAAAAAAAAAAAhAC0AAAAAAAAAAAAiAC0AAAAAAAAAAAAjAC0AAAAAAAAAAAAkAC0AAAAAAAAAAAAlAC0AAAAAAAAAAAAmAC0AAAAAAAAAAAAnAC0AAAAAAAAAAAAoAC0AAAAAAAAAAAApAC0AAAAAAAAAAAAqAC0AAAAAAAAAAAArAC0AAAAAAAAAAAAsAC0AAAAAAAAAAAAtAC0AAAAAAAAAAAA5AC0AAAAAAAAAAAA6AC0AAAAAAAAAAABEAC0AAAAAAAAAAABlAC0AAAAAAAAAAABmAC0AAAAAAAAAAACGAC0AAAAAAAAAAACHAC0AAAAAAAAAAACZAC0AAAAAAAAAAACfAC0AAAAAAAAAAAAHAC4AAAAAAAAAAAAtAC4AAAAAAAAAAAA4AC4AAAAAAAAAAAA5AC4AAAAAAAAAAABDAC4AAAAAAAAAAABEAC4AAAAAAAAAAABkAC4AAAAAAAAAAABlAC4AAAAAAAAAAACHAC4AAAAAAAAAAACIAC4AAAAAAAAAAACZAC4AAAAAAAAAAACfAC4AAAAAAAAAAAAHAC8AAAAAAAAAAAAtAC8AAAAAAAAAAAAuAC8AAAAAAAAAAAAvAC8AAAAAAAAAAAAwAC8AAAAAAAAAAAAxAC8AAAAAAAAAAAAyAC8AAAAAAAAAAAAzAC8AAAAAAAAAAAA0AC8AAAAAAAAAAAA1AC8AAAAAAAAAAAA2AC8AAAAAAAAAAAA3AC8AAAAAAAAAAAA4AC8AAAAAAAAAAABCAC8AAAAAAAAAAABDAC8AAAAAAAAAAABjAC8AAAAAAAAAAABkAC8AAAAAAAAAAACIAC8AAAAAAAAAAACJAC8AAAAAAAAAAACZAC8AAAAAAAAAAACfAC8AAAAAAAAAAAAHADAAAAAAAAAAAABBADAAAAAAAAAAAABCADAAAAAAAAAAAABjADAAAAAAAAAAAACBADAAAAAAAAAAAACCADAAAAAAAAAAAACDADAAAAAAAAAAAACJADAAAAAAAAAAAACZADAAAAAAAAAAAACfADAAAAAAAAAAAAAHADEAAAAAAAAAAABAADEAAAAAAAAAAABBADEAAAAAAAAAAABjADEAAAAAAAAAAAByADEAAAAAAAAAAABzADEAAAAAAAAAAAB0ADEAAAAAAAAAAACBADEAAAAAAAAAAACCADEAAAAAAAAAAACDADEAAAAAAAAAAACJADEAAAAAAAAAAACZADEAAAAAAAAAAACfADEAAAAAAAAAAAAHADIAAAAAAAAAAAA/ADIAAAAAAAAAAABAADIAAAAAAAAAAABjADIAAAAAAAAAAABmADIAAAAAAAAAAABnADIAAAAAAAAAAABoADIAAAAAAAAAAABpADIAAAAAAAAAAABqADIAAAAAAAAAAABrADIAAAAAAAAAAABsADIAAAAAAAAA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AACVAD4AAAAAAAAAAACZAD4AAAAAAAAAAACfAD4AAAAAAAAAAAAHAD8AAAAAAAAAAAANAD8AAAAAAAAAAACMAD8AAAAAAAAAAACNAD8AAAAAAAAAAACVAD8AAAAAAAAAAACWAD8AAAAAAAAAAACXAD8AAAAAAAAAAACYAD8AAAAAAAAAAACZAD8AAAAAAAAAAACfAD8AAAAAAAAAAACgAD8AAAAAAAAAAAChAD8AAAAAAAAAAAAHAEAAAAAAAAAAAAANAEAAAAAAAAAAAACNAEAAAAAAAAAAAACOAEAAAAAAAAAAAAChAEAAAAAAAAAAAAAHAEEAAAAAAAAAAAANAEEAAAAAAAAAAACOAEEAAAAAAAAAAACPAEEAAAAAAAAAAAChAEEAAAAAAAAAAAAHAEIAAAAAAAAAAAANAEIAAAAAAAAAAACPAEIAAAAAAAAAAACQAEIAAAAAAAAAAAChAEIAAAAAAAAAAAAHAEMAAAAAAAAAAAANAEMAAAAAAAAAAACQAEMAAAAAAAAAAACRAEMAAAAAAAAAAAChAEMAAAAAAAAAAAAHAEQAAAAAAAAAAAANAEQAAAAAAAAAAACRAEQAAAAAAAAAAAChAEQAAAAAAAAAAAAHAEUAAAAAAAAAAAANAEUAAAAAAAAAAACRAEUAAAAAAAAAAAChAEUAAAAAAAAAAAAHAEYAAAAAAAAAAAANAEYAAAAAAAAAAACRAEYAAAAAAAAAAAChAEYAAAAAAAAAAAAHAEcAAAAAAAAAAAANAEcAAAAAAAAAAACRAEcAAAAAAAAAAAChAEcAAAAAAAAAAAAHAEgAAAAAAAAAAAANAEgAAAAAAAAAAACRAEgAAAAAAAAAAAChAEgAAAAAAAAAAAAHAEkAAAAAAAAAAAANAEkAAAAAAAAAAACRAEkAAAAAAAAAAAChAEkAAAAAAAAAAAAHAEoAAAAAAAAAAAANAEoAAAAAAAAAAACRAEoAAAAAAAAAAAChAEoAAAAAAAAAAAAHAEsAAAAAAAAAAAANAEsAAAAAAAAAAACRAEsAAAAAAAAAAACSAEsAAAAAAAAAAACTAEsAAAAAAAAAAACUAEsAAAAAAAAAAACVAEsAAAAAAAAAAACWAEsAAAAAAAAAAACXAEsAAAAAAAAAAACbAEsAAAAAAAAAAACcAEsAAAAAAAAAAACdAEsAAAAAAAAAAACeAEsAAAAAAAAAAACfAEsAAAAAAAAAAACgAEsAAAAAAAAAAAChAEsAAAAAAAAAAAAHAEwAAAAAAAAAAAANAEwAAAAAAAAAAAAHAE0AAAAAAAAAAAANAE0AAAAAAAAAAAAHAE4AAAAAAAAAAAANAE4AAAAAAAAAAAAHAE8AAAAAAAAAAAANAE8AAAAAAAAAAAAHAFAAAAAAAAAAAAANAFAAAAAAAAAAAAAHAFEAAAAAAAAAAAANAFEAAAAAAAAAAAAHAFIAAAAAAAAAAAANAFIAAAAAAAAAAAAHAFMAAAAAAAAAAAANAFMAAAAAAAAAAAAHAFQAAAAAAAAAAAANAFQAAAAAAAAAAAADAFUAAAAAAAAAAAAEAFUAAAAAAAAAAAAFAFUAAAAAAAAAAAAGAFUAAAAAAAAAAAAHAFUAAAAAAAAAAAANAFUAAAAAAAAAAAAOAFUAAAAAAAAAAAAPAFUAAAAAAAAAAAADAFYAAAAAAAAAAAAPAFYAAAAAAAAAAAADAFcAAAAAAAAAAAAPAFcAAAAAAAAAAAADAFgAAAAAAAAAAAAPAFgAAAAAAAAAAAADAFkAAAAAAAAAAAAPAFkAAAAAAAAAAAADAFoAAAAAAAAAAAAPAFoAAAAAAAAAAAADAFsAAAAAAAAAAAAPAFsAAAAAAAAAAAADAFwAAAAAAAAAAAAPAFwAAAAAAAAAAAADAF0AAAAAAAAAAAAPAF0AAAAAAAAAAAADAF4AAAAAAAAAAAAPAF4AAAAAAAAAAAADAF8AAAAAAAAAAAAEAF8AAAAAAAAAAAAFAF8AAAAAAAAAAAAGAF8AAAAAAAAAAAAHAF8AAAAAAAAAAAAIAF8AAAAAAAAAAAAJAF8AAAAAAAAAAAAKAF8AAAAAAAAAAAALAF8AAAAAAAAAAAAMAF8AAAAAAAAAAAANAF8AAAAAAAAAAAAOAF8AAAAAAAAAAAAPAF8AAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_walls")
+
+[node name="Spikes0" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(2384, 172)
+rotation = 3.1415927
+
+[node name="Spikes1" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(2427, 172)
+rotation = 3.1415927
+
+[node name="Spikes2" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(2469, 172)
+rotation = 3.1415927
+
+[node name="Spikes3" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(2512, 172)
+rotation = 3.1415927
+
+[node name="Spikes4" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(2555, 172)
+rotation = 3.1415927
+
+[node name="Spikes5" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(2597, 172)
+rotation = 3.1415927
+
+[node name="Spikes6" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(2640, 172)
+rotation = 3.1415927
+
+[node name="Spikes7" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(2320, 204)
+rotation = 3.1415927
+
+[node name="Spikes8" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(2352, 204)
+rotation = 3.1415927
+
+[node name="Spikes9" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(2672, 204)
+rotation = 3.1415927
+
+[node name="Spikes10" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(2736, 204)
+rotation = 3.1415927
+
+[node name="Spikes11" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(2768, 236)
+rotation = 3.1415927
+
+[node name="Spikes12" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(2928, 268)
+rotation = 3.1415927
+
+[node name="Spikes13" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(2971, 268)
+rotation = 3.1415927
+
+[node name="Spikes14" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3013, 268)
+rotation = 3.1415927
+
+[node name="Spikes15" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3056, 268)
+rotation = 3.1415927
+
+[node name="Spikes16" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3099, 268)
+rotation = 3.1415927
+
+[node name="Spikes17" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3141, 268)
+rotation = 3.1415927
+
+[node name="Spikes18" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3184, 268)
+rotation = 3.1415927
+
+[node name="Spikes19" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(2928, 404)
+
+[node name="Spikes20" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(2973, 404)
+
+[node name="Spikes21" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3018, 404)
+
+[node name="Spikes22" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3062, 404)
+
+[node name="Spikes23" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3107, 404)
+
+[node name="Spikes24" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3152, 404)
+
+[node name="Spikes25" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3180, 592)
+rotation = 1.5707964
+
+[node name="Spikes26" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3180, 639)
+rotation = 1.5707964
+
+[node name="Spikes27" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3180, 685)
+rotation = 1.5707964
+
+[node name="Spikes28" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3180, 732)
+rotation = 1.5707964
+
+[node name="Spikes29" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3180, 778)
+rotation = 1.5707964
+
+[node name="Spikes30" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3180, 825)
+rotation = 1.5707964
+
+[node name="Spikes31" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3180, 871)
+rotation = 1.5707964
+
+[node name="Spikes32" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3180, 918)
+rotation = 1.5707964
+
+[node name="Spikes33" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3180, 964)
+rotation = 1.5707964
+
+[node name="Spikes34" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3180, 1011)
+rotation = 1.5707964
+
+[node name="Spikes35" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3180, 1057)
+rotation = 1.5707964
+
+[node name="Spikes36" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3180, 1104)
+rotation = 1.5707964
+
+[node name="Spikes37" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3316, 592)
+rotation = 4.712389
+
+[node name="Spikes38" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3316, 639)
+rotation = 4.712389
+
+[node name="Spikes39" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3316, 685)
+rotation = 4.712389
+
+[node name="Spikes40" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3316, 732)
+rotation = 4.712389
+
+[node name="Spikes41" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3316, 778)
+rotation = 4.712389
+
+[node name="Spikes42" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3316, 825)
+rotation = 4.712389
+
+[node name="Spikes43" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3316, 871)
+rotation = 4.712389
+
+[node name="Spikes44" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3316, 918)
+rotation = 4.712389
+
+[node name="Spikes45" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3316, 964)
+rotation = 4.712389
+
+[node name="Spikes46" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3316, 1011)
+rotation = 4.712389
+
+[node name="Spikes47" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3316, 1057)
+rotation = 4.712389
+
+[node name="Spikes48" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3316, 1104)
+rotation = 4.712389
+
+[node name="Spikes49" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(1964, 656)
+rotation = 1.5707964
+
+[node name="Spikes50" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(1964, 700)
+rotation = 1.5707964
+
+[node name="Spikes51" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(1964, 745)
+rotation = 1.5707964
+
+[node name="Spikes52" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(1964, 789)
+rotation = 1.5707964
+
+[node name="Spikes53" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(1964, 833)
+rotation = 1.5707964
+
+[node name="Spikes54" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(1964, 878)
+rotation = 1.5707964
+
+[node name="Spikes55" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(1964, 922)
+rotation = 1.5707964
+
+[node name="Spikes56" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(1964, 966)
+rotation = 1.5707964
+
+[node name="Spikes57" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(1964, 1010)
+rotation = 1.5707964
+
+[node name="Spikes58" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(1964, 1055)
+rotation = 1.5707964
+
+[node name="Spikes59" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(1964, 1099)
+rotation = 1.5707964
+
+[node name="Spikes60" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(1964, 1143)
+rotation = 1.5707964
+
+[node name="Spikes61" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(1964, 1188)
+rotation = 1.5707964
+
+[node name="Spikes62" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(1964, 1232)
+rotation = 1.5707964
+
+[node name="Spikes63" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4720, 980)
+
+[node name="Spikes64" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4768, 980)
+
+[node name="Spikes65" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4816, 980)
+
+[node name="Spikes66" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4864, 980)
+
+[node name="Spikes67" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4912, 980)
+
+[node name="Spikes68" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(5200, 980)
+
+[node name="Spikes69" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(5232, 980)
+
+[node name="Spikes70" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(5076, 1168)
+rotation = 4.712389
+
+[node name="Spikes71" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(5076, 1211)
+rotation = 4.712389
+
+[node name="Spikes72" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(5076, 1253)
+rotation = 4.712389
+
+[node name="Spikes73" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(5076, 1296)
+rotation = 4.712389
+
+[node name="Spikes74" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3632, 1324)
+rotation = 3.1415927
+
+[node name="Spikes75" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3678, 1324)
+rotation = 3.1415927
+
+[node name="Spikes76" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3723, 1324)
+rotation = 3.1415927
+
+[node name="Spikes77" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3769, 1324)
+rotation = 3.1415927
+
+[node name="Spikes78" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3815, 1324)
+rotation = 3.1415927
+
+[node name="Spikes79" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3861, 1324)
+rotation = 3.1415927
+
+[node name="Spikes80" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3906, 1324)
+rotation = 3.1415927
+
+[node name="Spikes81" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3952, 1324)
+rotation = 3.1415927
+
+[node name="Spikes82" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3536, 1356)
+rotation = 3.1415927
+
+[node name="Spikes83" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3600, 1356)
+rotation = 3.1415927
+
+[node name="Spikes84" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3984, 1356)
+rotation = 3.1415927
+
+[node name="Spikes85" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4032, 1356)
+rotation = 3.1415927
+
+[node name="Spikes86" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4080, 1356)
+rotation = 3.1415927
+
+[node name="Spikes87" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4112, 1388)
+rotation = 3.1415927
+
+[node name="Spikes88" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(720, 1484)
+rotation = 3.1415927
+
+[node name="Spikes89" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(763, 1484)
+rotation = 3.1415927
+
+[node name="Spikes90" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(805, 1484)
+rotation = 3.1415927
+
+[node name="Spikes91" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(848, 1484)
+rotation = 3.1415927
+
+[node name="Spikes92" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(976, 1484)
+rotation = 3.1415927
+
+[node name="Spikes93" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(1019, 1484)
+rotation = 3.1415927
+
+[node name="Spikes94" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(1061, 1484)
+rotation = 3.1415927
+
+[node name="Spikes95" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(1104, 1484)
+rotation = 3.1415927
+
+[node name="Spikes96" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(1232, 1484)
+rotation = 3.1415927
+
+[node name="Spikes97" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(1285, 1484)
+rotation = 3.1415927
+
+[node name="Spikes98" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(1339, 1484)
+rotation = 3.1415927
+
+[node name="Spikes99" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(1392, 1484)
+rotation = 3.1415927
+
+[node name="Spikes100" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4940, 1488)
+rotation = 1.5707964
+
+[node name="Spikes101" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4940, 1531)
+rotation = 1.5707964
+
+[node name="Spikes102" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4940, 1573)
+rotation = 1.5707964
+
+[node name="Spikes103" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4940, 1616)
+rotation = 1.5707964
+
+[node name="Spikes104" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4272, 1780)
+
+[node name="Spikes105" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4304, 1780)
+
+[node name="Spikes106" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(432, 1812)
+
+[node name="Spikes107" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(480, 1812)
+
+[node name="Spikes108" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(528, 1812)
+
+[node name="Spikes109" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(576, 1812)
+
+[node name="Spikes110" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(624, 1812)
+
+[node name="Spikes111" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(720, 1812)
+
+[node name="Spikes112" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(773, 1812)
+
+[node name="Spikes113" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(827, 1812)
+
+[node name="Spikes114" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(880, 1812)
+
+[node name="Spikes115" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(976, 1812)
+
+[node name="Spikes116" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(1029, 1812)
+
+[node name="Spikes117" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(1083, 1812)
+
+[node name="Spikes118" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(1136, 1812)
+
+[node name="Spikes119" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(1232, 1812)
+
+[node name="Spikes120" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(1285, 1812)
+
+[node name="Spikes121" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(1339, 1812)
+
+[node name="Spikes122" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(1392, 1812)
+
+[node name="Spikes123" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4208, 1812)
+
+[node name="Spikes124" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4240, 1812)
+
+[node name="Spikes125" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4336, 1812)
+
+[node name="Spikes126" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(5076, 1808)
+rotation = 4.712389
+
+[node name="Spikes127" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(5076, 1851)
+rotation = 4.712389
+
+[node name="Spikes128" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(5076, 1893)
+rotation = 4.712389
+
+[node name="Spikes129" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(5076, 1936)
+rotation = 4.712389
+
+[node name="Spikes130" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4112, 1844)
+
+[node name="Spikes131" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4176, 1844)
+
+[node name="Spikes132" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3504, 1876)
+
+[node name="Spikes133" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3552, 1876)
+
+[node name="Spikes134" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3600, 1876)
+
+[node name="Spikes135" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3984, 1876)
+
+[node name="Spikes136" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4032, 1876)
+
+[node name="Spikes137" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4080, 1876)
+
+[node name="Spikes138" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4400, 1876)
+
+[node name="Spikes139" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3632, 1908)
+
+[node name="Spikes140" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3678, 1908)
+
+[node name="Spikes141" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3723, 1908)
+
+[node name="Spikes142" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3769, 1908)
+
+[node name="Spikes143" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3815, 1908)
+
+[node name="Spikes144" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3861, 1908)
+
+[node name="Spikes145" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3906, 1908)
+
+[node name="Spikes146" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(3952, 1908)
+
+[node name="Spikes147" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4432, 1908)
+
+[node name="Spikes148" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(268, 1936)
+rotation = 1.5707964
+
+[node name="Spikes149" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(268, 1979)
+rotation = 1.5707964
+
+[node name="Spikes150" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(268, 2021)
+rotation = 1.5707964
+
+[node name="Spikes151" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(268, 2064)
+rotation = 1.5707964
+
+[node name="Spikes152" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4464, 1940)
+
+[node name="Spikes153" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4496, 1972)
+
+[node name="Spikes154" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4528, 2004)
+
+[node name="Spikes155" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4560, 2036)
+
+[node name="Spikes156" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4592, 2068)
+
+[node name="Spikes157" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4624, 2100)
+
+[node name="Spikes158" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4656, 2132)
+
+[node name="Spikes159" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(404, 2192)
+rotation = 4.712389
+
+[node name="Spikes160" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(404, 2235)
+rotation = 4.712389
+
+[node name="Spikes161" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(404, 2277)
+rotation = 4.712389
+
+[node name="Spikes162" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(404, 2320)
+rotation = 4.712389
+
+[node name="Spikes163" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4720, 2388)
+
+[node name="Spikes164" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4763, 2388)
+
+[node name="Spikes165" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4805, 2388)
+
+[node name="Spikes166" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(4848, 2388)
+
+[node name="Spikes167" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(268, 2448)
+rotation = 1.5707964
+
+[node name="Spikes168" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(268, 2491)
+rotation = 1.5707964
+
+[node name="Spikes169" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(268, 2533)
+rotation = 1.5707964
+
+[node name="Spikes170" parent="." instance=ExtResource("5_spikes")]
+position = Vector2(268, 2576)
+rotation = 1.5707964
+
+[node name="Waypoint0" type="Marker2D" parent="."]
+position = Vector2(304, 2896)
+
+[node name="Waypoint1" type="Marker2D" parent="."]
+position = Vector2(336, 2768)
+
+[node name="Waypoint2" type="Marker2D" parent="."]
+position = Vector2(336, 1872)
+
+[node name="Waypoint3" type="Marker2D" parent="."]
+position = Vector2(848, 1648)
+
+[node name="Waypoint4" type="Marker2D" parent="."]
+position = Vector2(1424, 1616)
+
+[node name="Waypoint5" type="Marker2D" parent="."]
+position = Vector2(1872, 1616)
+
+[node name="Waypoint6" type="Marker2D" parent="."]
+position = Vector2(2064, 1424)
+
+[node name="Waypoint7" type="Marker2D" parent="."]
+position = Vector2(2064, 464)
+
+[node name="Waypoint8" type="Marker2D" parent="."]
+position = Vector2(2256, 336)
+
+[node name="Waypoint9" type="Marker2D" parent="."]
+position = Vector2(2512, 336)
+
+[node name="Waypoint10" type="Marker2D" parent="."]
+position = Vector2(2768, 336)
+
+[node name="Waypoint11" type="Marker2D" parent="."]
+position = Vector2(3216, 336)
+
+[node name="Waypoint12" type="Marker2D" parent="."]
+position = Vector2(3248, 336)
+
+[node name="Waypoint13" type="Marker2D" parent="."]
+position = Vector2(3248, 1296)
+
+[node name="Waypoint14" type="Marker2D" parent="."]
+position = Vector2(3408, 1488)
+
+[node name="Waypoint15" type="Marker2D" parent="."]
+position = Vector2(3792, 1616)
+
+[node name="Waypoint16" type="Marker2D" parent="."]
+position = Vector2(4304, 1680)
+
+[node name="Waypoint17" type="Marker2D" parent="."]
+position = Vector2(4752, 2128)
+
+[node name="Waypoint18" type="Marker2D" parent="."]
+position = Vector2(4912, 2224)
+
+[node name="Waypoint19" type="Marker2D" parent="."]
+position = Vector2(5008, 2064)
+
+[node name="Waypoint20" type="Marker2D" parent="."]
+position = Vector2(5008, 976)
+
+[node name="Waypoint21" type="Marker2D" parent="."]
+position = Vector2(4976, 848)
+
+[node name="Flag" parent="." instance=ExtResource("7_flag")]
+position = Vector2(5136, 960)

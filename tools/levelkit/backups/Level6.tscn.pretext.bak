@@ -1,0 +1,142 @@
+[gd_scene format=4 uid="uid://ba2dph2tawvsm"]
+
+[ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://player.tscn" id="1_rm1bw"]
+[ext_resource type="Script" uid="uid://clcv07gdpgsxo" path="res://Code/camera_2d.gd" id="2_nw62s"]
+[ext_resource type="Texture2D" uid="uid://c5ei38w7n4a0w" path="res://Art/pixil-frame-0-6.png" id="3_hwj8o"]
+[ext_resource type="Texture2D" uid="uid://damhfmii3gapr" path="res://Art/pixil-frame-0-14.png" id="4_fvr84"]
+[ext_resource type="PackedScene" uid="uid://b0aly4ak01qy3" path="res://flag.tscn" id="5_vm5lh"]
+[ext_resource type="FontFile" uid="uid://cqqankfdnlg0n" path="res://Art/PixelifySans-VariableFont_wght.ttf" id="6_s8q8g"]
+[ext_resource type="PackedScene" uid="uid://c54q6fv0b3dt3" path="res://spikes.tscn" id="7_clsb5"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mvtj7"]
+texture = ExtResource("3_hwj8o")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:0/0/custom_data_0 = &"breakable"
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0/custom_data_0 = &"slow"
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0/custom_data_0 = &"bmagnet"
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0/custom_data_0 = &"Portal"
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0/custom_data_0 = &"rmagnet"
+2:2/0 = 0
+3:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_xlsm3"]
+physics_layer_0/collision_layer = 1
+custom_data_layer_0/name = "Block_type"
+custom_data_layer_0/type = 21
+sources/0 = SubResource("TileSetAtlasSource_mvtj7")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xlsm3"]
+texture = ExtResource("4_fvr84")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_4nl3v"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_xlsm3")
+
+[node name="Node2D" type="Node2D" unique_id=1483139146]
+metadata/_edit_horizontal_guides_ = [-855.0]
+
+[node name="player" parent="." unique_id=1417837977 instance=ExtResource("1_rm1bw")]
+position = Vector2(-141, 18)
+
+[node name="Camera2D" type="Camera2D" parent="player" unique_id=355324084 groups=["Camera"]]
+position = Vector2(138, -67)
+zoom = Vector2(2, 2)
+script = ExtResource("2_nw62s")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1486416787]
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAD9/+r/AAAAAAEAADAGAOr/AAAAAAEAAGAPAOr/AAAAAAEAAGAQAOr/AAAAAAEAAGATAPT/AAAAAAAAAAAUAPT/AAAAAAAAAAAVAPT/AAAAAAAAAAAWAPT/AAAAAAAAAAAXAPT/AAAAAAAAAAD9//X/AAAAAAEAAFAGAPX/AAAAAAEAAFANAPX/AAAAAAEAAFARAPX/AAAAAAEAAFATAPX/AAAAAAAAAAAUAPX/AAAAAAAAAAAVAPX/AAAAAAAAAAAWAPX/AAAAAAAAAAAXAPX/AAAAAAAAAAATAPb/AAAAAAAAAAAUAPb/AAAAAAAAAAAVAPb/AAAAAAAAAAAWAPb/AAAAAAAAAAAXAPb/AAAAAAAAAAAPAPj/AAAAAAEAAAAQAPj/AAAAAAEAAAAIAP7/AAAAAAAAAAAJAP7/AAAAAAAAAAAKAP7/AAAAAAAAAAD5////AAABAAEAAFACAP//AAAAAAEAAFAIAP//AAAAAAAAAAAJAP//AAAAAAAAAAAKAP//AAAAAAAAAAD5/wAAAAABAAEAAFAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAD5/wEAAAABAAEAAFA=")
+tile_set = SubResource("TileSet_xlsm3")
+
+[node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=1582631653]
+rotation = 1.5707964
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AADw/97/AAAAAAAAAADx/97/AAAAAAAAAADy/97/AAAAAAAAAADz/97/AAAAAAAAAAD0/97/AAAAAAAAAAD1/97/AAAAAAAAAAD2/97/AAAAAAAAAADw/9//AAAAAAAAAADz/9//AAAAAAAAAAD2/9//AAAAAAAAAADw/+D/AAAAAAAAAADz/+D/AAAAAAAAAAD2/+D/AAAAAAAAAADw/+H/AAAAAAAAAADz/+H/AAAAAAAAAAD2/+H/AAAAAAAAAADw/+L/AAAAAAAAAADz/+L/AAAAAAAAAAD2/+L/AAAAAAAAAADw/+P/AAAAAAAAAAD2/+P/AAAAAAAAAADw/+T/AAAAAAAAAAD2/+T/AAAAAAAAAADw/+X/AAAAAAAAAAD2/+X/AAAAAAAAAADw/+b/AAAAAAAAAAD2/+b/AAAAAAAAAAD3/+b/AAAAAAAAAADw/+f/AAAAAAAAAADx/+f/AAAAAAAAAADy/+f/AAAAAAAAAADz/+f/AAAAAAAAAAD3/+f/AAAAAAAAAADz/+j/AAAAAAAAAAD3/+j/AAAAAAAAAADz/+n/AAAAAAAAAAD3/+n/AAAAAAAAAADz/+r/AAAAAAAAAAD3/+r/AAAAAAAAAADz/+v/AAAAAAAAAAD3/+v/AAAAAAAAAADz/+z/AAAAAAAAAAD3/+z/AAAAAAAAAADz/+3/AAAAAAAAAAD3/+3/AAAAAAAAAAD5/+3/AAAAAAAAAAD6/+3/AAAAAAAAAAD7/+3/AAAAAAAAAAD8/+3/AAAAAAAAAAD9/+3/AAAAAAAAAADp/+7/AAAAAAAAAADq/+7/AAAAAAAAAADr/+7/AAAAAAAAAADs/+7/AAAAAAAAAADt/+7/AAAAAAAAAADu/+7/AAAAAAAAAADv/+7/AAAAAAAAAADw/+7/AAAAAAAAAADx/+7/AAAAAAAAAADy/+7/AAAAAAAAAADz/+7/AAAAAAAAAAD0/+7/AAAAAAAAAAD2/+7/AAAAAAAAAAD3/+7/AAAAAAAAAAD4/+7/AAAAAAAAAAD+/+7/AAAAAAAAAADp/+//AAAAAAAAAAD//+//AAAAAAAAAADp//D/AAAAAAAAAAD///D/AAAAAAAAAADp//H/AAAAAAAAAADr//H/AAAAAAAAAADs//H/AAAAAAAAAADt//H/AAAAAAAAAADu//H/AAAAAAAAAADv//H/AAAAAAAAAADw//H/AAAAAAAAAADx//H/AAAAAAAAAADy//H/AAAAAAAAAADz//H/AAAAAAAAAAD0//H/AAAAAAAAAAD2//H/AAAAAAAAAAD3//H/AAAAAAAAAAD4//H/AAAAAAAAAAAAAPH/AAAAAAAAAADp//L/AAAAAAAAAADr//L/AAAAAAAAAAD0//L/AAAAAAAAAAD2//L/AAAAAAAAAAD5//L/AAAAAAAAAAD6//L/AAAAAAAAAAD7//L/AAAAAAAAAAD8//L/AAAAAAAAAAD9//L/AAAAAAAAAAABAPL/AAAAAAAAAADp//P/AAAAAAAAAADr//P/AAAAAAAAAAD0//P/AAAAAAAAAAD2//P/AAAAAAAAAAD9//P/AAAAAAAAAAABAPP/AAAAAAAAAADp//T/AAAAAAAAAADr//T/AAAAAAAAAAD0//T/AAAAAAAAAAD2//T/AAAAAAAAAAD9//T/AAAAAAAAAAABAPT/AAAAAAAAAADp//X/AAAAAAAAAADr//X/AAAAAAAAAAD0//X/AAAAAAAAAAD2//X/AAAAAAAAAAD9//X/AAAAAAAAAAABAPX/AAAAAAAAAADp//b/AAAAAAAAAADr//b/AAAAAAAAAAD0//b/AAAAAAAAAAD2//b/AAAAAAAAAAD9//b/AAAAAAAAAAABAPb/AAAAAAAAAADp//f/AAAAAAAAAADr//f/AAAAAAAAAAD0//f/AAAAAAAAAAD2//f/AAAAAAAAAAD9//f/AAAAAAAAAAABAPf/AAAAAAAAAADp//j/AAAAAAAAAADr//j/AAAAAAAAAAD0//j/AAAAAAAAAAD2//j/AAAAAAAAAAD9//j/AAAAAAAAAAABAPj/AAAAAAAAAADp//n/AAAAAAAAAADr//n/AAAAAAAAAAD0//n/AAAAAAAAAAD2//n/AAAAAAAAAAD9//n/AAAAAAAAAAABAPn/AAAAAAAAAADp//r/AAAAAAAAAADr//r/AAAAAAAAAAD0//r/AAAAAAAAAAD2//r/AAAAAAAAAAD9//r/AAAAAAAAAAABAPr/AAAAAAAAAADp//v/AAAAAAAAAADr//v/AAAAAAAAAAD0//v/AAAAAAAAAAD2//v/AAAAAAAAAAD9//v/AAAAAAAAAAABAPv/AAAAAAAAAADp//z/AAAAAAAAAADr//z/AAAAAAAAAAD0//z/AAAAAAAAAAD2//z/AAAAAAAAAAD9//z/AAAAAAAAAAABAPz/AAAAAAAAAADp//3/AAAAAAAAAADr//3/AAAAAAAAAAD0//3/AAAAAAAAAAD2//3/AAAAAAAAAAD9//3/AAAAAAAAAAD+//3/AAAAAAAAAAAAAP3/AAAAAAAAAAABAP3/AAAAAAAAAADp//7/AAAAAAAAAADr//7/AAAAAAAAAAD0//7/AAAAAAAAAAD2//7/AAAAAAAAAAD9//7/AAAAAAAAAAACAP7/AAAAAAAAAADp////AAAAAAAAAADr////AAAAAAAAAAD0////AAAAAAAAAAD2////AAAAAAAAAAD9////AAAAAAAAAAACAP//AAAAAAAAAADp/wAAAAAAAAAAAADr/wAAAAAAAAAAAAD0/wAAAAAAAAAAAAD2/wAAAAAAAAAAAAD9/wAAAAAAAAAAAAADAAAAAAAAAAAAAADp/wEAAAAAAAAAAADr/wEAAAAAAAAAAADs/wEAAAAAAAAAAADt/wEAAAAAAAAAAADu/wEAAAAAAAAAAADv/wEAAAAAAAAAAADw/wEAAAAAAAAAAADx/wEAAAAAAAAAAADy/wEAAAAAAAAAAADz/wEAAAAAAAAAAAD0/wEAAAAAAAAAAAD2/wEAAAAAAAAAAAD9/wEAAAAAAAAAAAADAAEAAAAAAAAAAADp/wIAAAAAAAAAAAD2/wIAAAAAAAAAAAD9/wIAAAAAAAAAAAADAAIAAAAAAAAAAADp/wMAAAAAAAAAAADq/wMAAAAAAAAAAADr/wMAAAAAAAAAAADs/wMAAAAAAAAAAADt/wMAAAAAAAAAAADu/wMAAAAAAAAAAADv/wMAAAAAAAAAAADw/wMAAAAAAAAAAADx/wMAAAAAAAAAAADy/wMAAAAAAAAAAADz/wMAAAAAAAAAAAD0/wMAAAAAAAAAAAD1/wMAAAAAAAAAAAD2/wMAAAAAAAAAAAD9/wMAAAAAAAAAAAADAAMAAAAAAAAAAAD9/wQAAAAAAAAAAAADAAQAAAAAAAAAAAD9/wUAAAAAAAAAAAADAAUAAAAAAAAAAAD9/wYAAAAAAAAAAAADAAYAAAAAAAAAAAD9/wcAAAAAAAAAAAD+/wcAAAAAAAAAAAD//wcAAAAAAAAAAAAAAAcAAAAAAAAAAAABAAcAAAAAAAAAAAACAAcAAAAAAAAAAAADAAcAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_4nl3v")
+
+[node name="Flag" parent="." unique_id=1661958615 instance=ExtResource("5_vm5lh")]
+position = Vector2(1008, -448)
+
+[node name="Label6" type="Label" parent="." unique_id=197193772]
+offset_left = 1024.0
+offset_top = -40.0
+offset_right = 1132.0
+offset_bottom = 26.0
+theme_override_fonts/font = ExtResource("6_s8q8g")
+theme_override_font_sizes/font_size = 16
+text = "Red Magnets!"
+autowrap_mode = 2
+
+[node name="Label4" type="Label" parent="." unique_id=1202717406]
+offset_left = -1854.0
+offset_top = 736.0
+offset_right = -1787.0
+offset_bottom = 759.0
+theme_override_fonts/font = ExtResource("6_s8q8g")
+theme_override_font_sizes/font_size = 16
+text = "Up Up UP!"
+
+[node name="Spikes" parent="." unique_id=476829449 instance=ExtResource("7_clsb5")]
+position = Vector2(304, 1744)
+
+[node name="Label7" type="Label" parent="." unique_id=1344243431]
+offset_left = -1256.0
+offset_top = 840.0
+offset_right = -1175.0
+offset_bottom = 863.0
+theme_override_fonts/font = ExtResource("6_s8q8g")
+theme_override_font_sizes/font_size = 16
+text = ":D"
+
+[node name="Label5" type="Label" parent="." unique_id=1595503048]
+offset_left = -2426.0
+offset_top = -380.0
+offset_right = -2246.0
+offset_bottom = -357.0
+theme_override_fonts/font = ExtResource("6_s8q8g")
+theme_override_font_sizes/font_size = 16
+text = "Hold Spsce to slow down"
+
+[node name="Label3" type="Label" parent="." unique_id=537164692]
+offset_left = -189.0
+offset_top = -54.0
+offset_right = -6.0
+offset_bottom = -11.0
+theme_override_fonts/font = ExtResource("6_s8q8g")
+theme_override_font_sizes/font_size = 16
+text = "Why crack when you can cannon yourself"
+autowrap_mode = 2
+
+[node name="Node2D" parent="." unique_id=478597908 instance=ExtResource("5_vm5lh")]
+position = Vector2(-3780, -316)
+
+[node name="LabelEnd" type="Label" parent="." unique_id=1874080887]
+offset_left = 832.0
+offset_top = -480.0
+offset_right = 1100.0
+offset_bottom = -457.0
+theme_override_fonts/font = ExtResource("6_s8q8g")
+theme_override_font_sizes/font_size = 16
+text = "Hop up to the flag!"

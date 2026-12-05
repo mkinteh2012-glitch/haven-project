@@ -14,23 +14,25 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
+config/quit_on_go_back=false
+
 config/name="New Game Project"
-<<<<<<< HEAD
 run/main_scene="uid://crev2inf1u6xe"
-config/features=PackedStringArray("4.5", "GL Compatibility")
-=======
-run/main_scene="uid://hnwp1vhpny63"
 config/features=PackedStringArray("4.7", "GL Compatibility")
->>>>>>> 4c400f5b6155d319d800fa8b36151c6c7d05d348
 
 [autoload]
 
 GameManager="*uid://dvq1r5auc0e3q"
+Overlay="*res://Code/overlay.gd"
+Audio="*res://Code/audio.gd"
 
 [display]
 
 window/size/mode=3
+window/size/mode.web=0
 window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=0
 
 [input]
 
@@ -46,3 +48,7 @@ textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 environment/defaults/default_clear_color=Color(0.41692057, 0.31689563, 0.8363828, 1)
+
+[audio]
+
+general/default_playback_type.web=0

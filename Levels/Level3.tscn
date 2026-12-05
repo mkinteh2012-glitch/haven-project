@@ -1,4 +1,4 @@
-[gd_scene load_steps=0 format=4 uid="uid://b3cd7qm0ia0iy"]
+[gd_scene format=4 uid="uid://dgmfdmwwk5vnb"]
 
 [ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://player.tscn" id="1_0vw6x"]
 [ext_resource type="Script" uid="uid://clcv07gdpgsxo" path="res://Code/camera_2d.gd" id="2_cgold"]
@@ -119,61 +119,6 @@ scale = Vector2(2, 2.014597)
 position = Vector2(-1168, 143.99997)
 rotation = 2.2097125
 scale = Vector2(2, 2.014597)
-
-[node name="Label2" type="Label" parent="." unique_id=2089918943]
-offset_left = -640.0
-offset_top = 1024.0
-offset_right = -175.0
-offset_bottom = 1047.0
-theme_override_fonts/font = ExtResource("5_gkwbp")
-theme_override_font_sizes/font_size = 16
-text = "Going at max speed will free you from blue magnet"
-
-[node name="Label6" type="Label" parent="." unique_id=197193772]
-offset_left = -192.0
-offset_right = -84.0
-offset_bottom = 66.0
-theme_override_fonts/font = ExtResource("5_gkwbp")
-theme_override_font_sizes/font_size = 16
-text = "*Short Level"
-autowrap_mode = 2
-
-[node name="Label4" type="Label" parent="." unique_id=1202717406]
-offset_left = -1854.0
-offset_top = 736.0
-offset_right = -1787.0
-offset_bottom = 759.0
-theme_override_fonts/font = ExtResource("5_gkwbp")
-theme_override_font_sizes/font_size = 16
-text = "Up Up UP!"
-
-[node name="Label7" type="Label" parent="." unique_id=1344243431]
-offset_left = -1256.0
-offset_top = 840.0
-offset_right = -1175.0
-offset_bottom = 863.0
-theme_override_fonts/font = ExtResource("5_gkwbp")
-theme_override_font_sizes/font_size = 16
-text = ":D"
-
-[node name="Label5" type="Label" parent="." unique_id=1595503048]
-offset_left = -2426.0
-offset_top = -380.0
-offset_right = -2246.0
-offset_bottom = -357.0
-theme_override_fonts/font = ExtResource("5_gkwbp")
-theme_override_font_sizes/font_size = 16
-text = "Hold Spsce to slow down"
-
-[node name="Label3" type="Label" parent="." unique_id=537164692]
-offset_left = 192.0
-offset_top = 320.0
-offset_right = 434.0
-offset_bottom = 363.0
-theme_override_fonts/font = ExtResource("5_gkwbp")
-theme_override_font_sizes/font_size = 16
-text = "Blue Magnets Pull You In"
-autowrap_mode = 2
 
 [node name="Flag" parent="." unique_id=1559567980 instance=ExtResource("6_nj7ao")]
 position = Vector2(-1240, 776)

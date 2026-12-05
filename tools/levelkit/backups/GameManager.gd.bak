@@ -1,0 +1,104 @@
+extends Node
+
+const LEVEL_SELECT := "res://level_select.tscn"
+const MAIN_MENU := "res://main_menu.tscn"
+const SAVE_PATH := "user://progress.cfg"
+
+# Ordered by difficulty; each mechanic is introduced before harder levels use it.
+# [scene path, name shown on the level select screen]
+var levels: Array = [
+	# Basics
+	["res://Levels/Tutorial.tscn", "Tutorial"],
+	["res://Levels/OpenFields.tscn", "Burrow"],
+	["res://Levels/Ricochet.tscn", "Ricochet"],
+	["res://Levels/Canyon.tscn", "Undertow"],
+	# Spikes / damage
+	["res://Levels/Level1.tscn", "Cracks"],
+	["res://Levels/SpikeAlley.tscn", "Spike Alley"],
+	["res://Levels/ThornGarden.tscn", "Thorn Tunnels"],
+	# Glass + healing
+	["res://Levels/Shatter.tscn", "Shatter"],
+	["res://Levels/Level2.tscn", "Speed Demon"],
+	["res://Levels/Glasshouse.tscn", "Glass Maze"],
+	# Magnets
+	["res://Levels/Level3.tscn", "Blue Magnets"],
+	["res://Levels/BlueDrift.tscn", "Blue Drift"],
+	["res://Levels/RedRise.tscn", "Red Rise"],
+	["res://Levels/MagnetLift.tscn", "Magnet Lift"],
+	["res://Levels/MagnetMaze.tscn", "Magnet Maze"],
+	["res://Levels/Level5.tscn", "Red Magnets"],
+	# Cannons
+	["res://Level6.tscn", "Cannon Loop"],
+	["res://Levels/Cannonade.tscn", "Cannonade"],
+	["res://Levels/Skyway.tscn", "Cannon Run"],
+	["res://Levels/Finale.tscn", "Finale"],
+]
+
+## Set true while testing to open every level on the level select screen.
+var unlock_all := false
+
+var floors: Array[String] = []
+var current_floor: int = 0
+var unlocked: int = 1            # how many levels are playable, counted from the first
+var completed: Dictionary = {}   # level index -> true
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	for l in levels:
+		floors.append(l[0])
+	_load()
+
+func level_name(i: int) -> String:
+	return levels[i][1]
+
+func is_unlocked(i: int) -> bool:
+	return unlock_all or i < unlocked
+
+func start_level(i: int) -> void:
+	current_floor = i
+	Engine.time_scale = 1.0
+	get_tree().change_scene_to_file(floors[i])
+
+func next_floor() -> void:
+	var idx: int = floors.find(get_tree().current_scene.scene_file_path)
+	if idx != -1:
+		current_floor = idx
+	completed[current_floor] = true
+	unlocked = max(unlocked, min(current_floor + 2, floors.size()))
+	_save()
+	if current_floor + 1 >= floors.size():
+		open_level_select()
+	else:
+		start_level(current_floor + 1)
+
+func restart_game() -> void:
+	start_level(0)
+
+func open_level_select() -> void:
+	Engine.time_scale = 1.0
+	get_tree().change_scene_to_file(LEVEL_SELECT)
+
+func _unhandled_input(event: InputEvent) -> void:
+	# Esc inside a level goes back to the level select screen.
+	if event.is_action_pressed("ui_cancel") and get_tree().current_scene \
+			and floors.has(get_tree().current_scene.scene_file_path):
+		open_level_select()
+
+func reset_progress() -> void:
+	unlocked = 1
+	completed.clear()
+	_save()
+
+func _save() -> void:
+	var cfg := ConfigFile.new()
+	cfg.set_value("progress", "unlocked", unlocked)
+	cfg.set_value("progress", "completed", completed.keys())
+	cfg.save(SAVE_PATH)
+
+func _load() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(SAVE_PATH) != OK:
+		return
+	unlocked = clamp(int(cfg.get_value("progress", "unlocked", 1)), 1, floors.size())
+	for i in cfg.get_value("progress", "completed", []):
+		completed[int(i)] = true

@@ -11,7 +11,10 @@ var triggered = false
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
-	sprite.play("idle")
+	if sprite.sprite_frames.has_animation("idle"):
+		sprite.play("idle")
+	else:
+		sprite.play("default")
 
 func _on_body_entered(body: Node) -> void:
 	if triggered or not body.is_in_group("Player"):
